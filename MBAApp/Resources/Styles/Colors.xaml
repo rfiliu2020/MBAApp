@@ -1,0 +1,57 @@
+﻿<?xml version="1.0" encoding="UTF-8" ?>
+<?xaml-comp compile="true" ?>
+<ResourceDictionary 
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+    <!-- Colores Primarios -->
+    <Color x:Key="PrimaryBlue">#0B5A8F</Color>
+    <Color x:Key="PrimaryBlueDark">#084468</Color>
+    <Color x:Key="PrimaryBlueLight">#1B6BA0</Color>
+
+    <!-- Colores Secundarios -->
+    <Color x:Key="SecondaryTeal">#17A2B8</Color>
+    <Color x:Key="SecondaryTealDark">#128A9E</Color>
+    <Color x:Key="SecondaryTealLight">#20B2C9</Color>
+
+    <!-- Colores de Fondo -->
+    <Color x:Key="BackgroundLight">#E8F4F8</Color>
+    <Color x:Key="BackgroundMedium">#D4E8F0</Color>
+    <Color x:Key="BackgroundWhite">#FFFFFF</Color>
+    <Color x:Key="BackgroundCard">#F8FCFE</Color>
+
+    <!-- Colores de Texto -->
+    <Color x:Key="TextPrimary">#1A1A1A</Color>
+    <Color x:Key="TextSecondary">#5A7C8C</Color>
+    <Color x:Key="TextTertiary">#8B9FA8</Color>
+    <Color x:Key="TextWhite">#FFFFFF</Color>
+    <Color x:Key="TextPlaceholder">#A8C5D1</Color>
+
+    <!-- Colores de Estado -->
+    <Color x:Key="SuccessGreen">#28A745</Color>
+    <Color x:Key="WarningYellow">#FFC107</Color>
+    <Color x:Key="ErrorRed">#DC3545</Color>
+    <Color x:Key="InfoBlue">#17A2B8</Color>
+
+    <!-- Colores de Borde -->
+    <Color x:Key="BorderLight">#D4E8F0</Color>
+    <Color x:Key="BorderMedium">#B8D4E0</Color>
+    <Color x:Key="BorderDark">#8B9FA8</Color>
+
+    <!-- Colores con Opacidad -->
+    <Color x:Key="OverlayDark">#80000000</Color>
+    <Color x:Key="OverlayLight">#40FFFFFF</Color>
+    <Color x:Key="ShadowColor">#40000000</Color>
+
+    <!-- Gradientes (para usar con LinearGradientBrush) -->
+    <LinearGradientBrush x:Key="PrimaryGradient" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="{StaticResource PrimaryBlue}" Offset="0.0" />
+        <GradientStop Color="{StaticResource PrimaryBlueDark}" Offset="1.0" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="SecondaryGradient" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="{StaticResource SecondaryTealLight}" Offset="0.0" />
+        <GradientStop Color="{StaticResource SecondaryTeal}" Offset="1.0" />
+    </LinearGradientBrush>
+
+</ResourceDictionary>

@@ -1,0 +1,72 @@
+﻿<?xml version = "1.0" encoding = "UTF-8" ?>
+<Application xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:MBAApp"
+             x:Class="MBAApp.App">
+    <Application.Resources>
+        <ResourceDictionary>
+
+            <!-- Merge de todos los diccionarios de recursos -->
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Resources/Styles/Colors.xaml" />
+                <ResourceDictionary Source="Resources/Styles/Spacing.xaml" />
+                <ResourceDictionary Source="Resources/Styles/Typography.xaml" />
+                <ResourceDictionary Source="Resources/Styles/ButtonStyles.xaml" />
+                <ResourceDictionary Source="Resources/Styles/InputStyles.xaml" />
+                <ResourceDictionary Source="Resources/Styles/CardStyles.xaml" />                
+            </ResourceDictionary.MergedDictionaries>
+
+            <!-- Estilos de Página Base -->
+            <Style TargetType="ContentPage" ApplyToDerivedTypes="True">
+                <Setter Property="BackgroundColor" Value="{StaticResource BackgroundLight}" />
+            </Style>
+
+            <!-- Estilos de Navegación -->
+            <Style x:Key="NavigationBarStyle" TargetType="NavigationPage">
+                <Setter Property="BarBackgroundColor" Value="{StaticResource PrimaryBlue}" />
+                <Setter Property="BarTextColor" Value="{StaticResource TextWhite}" />
+            </Style>
+
+            <!-- Shell Styles -->
+            <Style x:Key="BaseStyle" TargetType="Element">
+                <Setter Property="Shell.BackgroundColor" Value="{StaticResource PrimaryBlue}" />
+                <Setter Property="Shell.ForegroundColor" Value="{StaticResource TextWhite}" />
+                <Setter Property="Shell.TitleColor" Value="{StaticResource TextWhite}" />
+                <Setter Property="Shell.DisabledColor" Value="{StaticResource TextTertiary}" />
+                <Setter Property="Shell.UnselectedColor" Value="{StaticResource BackgroundLight}" />
+                <Setter Property="Shell.TabBarBackgroundColor" Value="{StaticResource BackgroundWhite}" />
+                <Setter Property="Shell.TabBarForegroundColor" Value="{StaticResource PrimaryBlue}" />
+                <Setter Property="Shell.TabBarUnselectedColor" Value="{StaticResource TextTertiary}" />
+                <Setter Property="Shell.TabBarTitleColor" Value="{StaticResource PrimaryBlue}" />
+            </Style>
+
+            <!-- Activity Indicator -->
+            <Style TargetType="ActivityIndicator">
+                <Setter Property="Color" Value="{StaticResource SecondaryTeal}" />
+            </Style>
+
+            <!-- Progress Bar -->
+            <Style TargetType="ProgressBar">
+                <Setter Property="ProgressColor" Value="{StaticResource SecondaryTeal}" />
+            </Style>
+
+            <!-- CollectionView -->
+            <Style TargetType="CollectionView">
+                <Setter Property="BackgroundColor" Value="Transparent" />
+            </Style>
+
+            <!-- ScrollView -->
+            <Style TargetType="ScrollView">
+                <Setter Property="BackgroundColor" Value="Transparent" />
+            </Style>
+
+            <!-- RefreshView -->
+            <Style TargetType="RefreshView">
+                <Setter Property="RefreshColor" Value="{StaticResource SecondaryTeal}" />
+            </Style>
+
+            
+
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

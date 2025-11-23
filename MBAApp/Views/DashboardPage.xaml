@@ -1,0 +1,521 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:MBAApp.Controls"
+             x:Class="MBAApp.Views.DashboardPage"
+             Title="Dashboard"
+             BackgroundColor="{StaticResource BackgroundLight}"
+             Shell.NavBarIsVisible="False">
+
+    <Grid RowDefinitions="*,Auto">
+        <!-- Contenido principal -->
+        <ScrollView Grid.Row="0">
+            <VerticalStackLayout Padding="20" Spacing="20">
+
+                <!-- Header con botón de menú -->
+                <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="15">
+                    <ImageButton Grid.Column="0"
+                           Source="menu.png"
+                           WidthRequest="30"
+                           HeightRequest="30"
+                           BackgroundColor="Transparent"
+                           Clicked="OnMenuClicked"/>
+
+                    <VerticalStackLayout Grid.Column="1" Spacing="2">
+                        <Label Text="Bienvenido de nuevo"
+                           FontSize="14"
+                           TextColor="{StaticResource TextSecondary}"/>
+                        <Label Text="Panel de Control"
+                           FontSize="24"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource TextPrimary}"/>
+                    </VerticalStackLayout>
+
+                    <Border Grid.Column="2"
+                        StrokeShape="RoundRectangle 20"
+                        BackgroundColor="{StaticResource WarningYellow}"
+                        Padding="8"
+                        StrokeThickness="0">
+                        <Label Text="🔔"
+                           FontSize="18"
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center"/>
+                        <Border.Shadow>
+                            <Shadow Brush="{StaticResource WarningYellow}"
+                                Offset="0,4"
+                                Radius="8"
+                                Opacity="0.3"/>
+                        </Border.Shadow>
+                    </Border>
+                </Grid>
+
+                <!-- Tarjetas de Métricas Principales -->
+                <Grid ColumnDefinitions="*,*" RowDefinitions="*,*" 
+                  ColumnSpacing="15" RowSpacing="15">
+
+                    <!-- Ventas del Mes -->
+                    <Border Grid.Row="0" Grid.Column="0" 
+                        StrokeShape="RoundRectangle 15"
+                        BackgroundColor="{StaticResource SuccessGreen}"
+                        Padding="20"
+                        StrokeThickness="0">
+                        <Border.Shadow>
+                            <Shadow Brush="{StaticResource ShadowColor}"
+                                Offset="0,4"
+                                Radius="12"
+                                Opacity="0.3"/>
+                        </Border.Shadow>
+                        <VerticalStackLayout Spacing="8">
+                            <Label Text="💰"
+                               FontSize="32"
+                               HorizontalOptions="Start"/>
+                            <Label Text="$125,430"
+                               FontSize="24"
+                               FontAttributes="Bold"
+                               TextColor="{StaticResource TextWhite}"/>
+                            <Label Text="Ventas del Mes"
+                               FontSize="13"
+                               TextColor="{StaticResource BackgroundWhite}"/>
+                            <HorizontalStackLayout Spacing="4">
+                                <Label Text="↑"
+                                   FontSize="14"
+                                   TextColor="{StaticResource BackgroundWhite}"
+                                   FontAttributes="Bold"/>
+                                <Label Text="12.5%"
+                                   FontSize="12"
+                                   TextColor="{StaticResource BackgroundWhite}"
+                                   FontAttributes="Bold"/>
+                            </HorizontalStackLayout>
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <!-- Clientes Activos -->
+                    <Border Grid.Row="0" Grid.Column="1" 
+                        StrokeShape="RoundRectangle 15"
+                        BackgroundColor="{StaticResource PrimaryBlue}"
+                        Padding="20"
+                        StrokeThickness="0">
+                        <Border.Shadow>
+                            <Shadow Brush="{StaticResource ShadowColor}"
+                                Offset="0,4"
+                                Radius="12"
+                                Opacity="0.3"/>
+                        </Border.Shadow>
+                        <VerticalStackLayout Spacing="8">
+                            <Label Text="👥"
+                               FontSize="32"
+                               HorizontalOptions="Start"/>
+                            <Label Text="1,284"
+                               FontSize="24"
+                               FontAttributes="Bold"
+                               TextColor="{StaticResource TextWhite}"/>
+                            <Label Text="Clientes Activos"
+                               FontSize="13"
+                               TextColor="{StaticResource BackgroundWhite}"/>
+                            <HorizontalStackLayout Spacing="4">
+                                <Label Text="↑"
+                                   FontSize="14"
+                                   TextColor="{StaticResource BackgroundWhite}"
+                                   FontAttributes="Bold"/>
+                                <Label Text="8.3%"
+                                   FontSize="12"
+                                   TextColor="{StaticResource BackgroundWhite}"
+                                   FontAttributes="Bold"/>
+                            </HorizontalStackLayout>
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <!-- Productos -->
+                    <Border Grid.Row="1" Grid.Column="0" 
+                        StrokeShape="RoundRectangle 15"
+                        BackgroundColor="{StaticResource WarningYellow}"
+                        Padding="20"
+                        StrokeThickness="0">
+                        <Border.Shadow>
+                            <Shadow Brush="{StaticResource ShadowColor}"
+                                Offset="0,4"
+                                Radius="12"
+                                Opacity="0.3"/>
+                        </Border.Shadow>
+                        <VerticalStackLayout Spacing="8">
+                            <Label Text="📦"
+                               FontSize="32"
+                               HorizontalOptions="Start"/>
+                            <Label Text="342"
+                               FontSize="24"
+                               FontAttributes="Bold"
+                               TextColor="{StaticResource TextWhite}"/>
+                            <Label Text="Productos"
+                               FontSize="13"
+                               TextColor="{StaticResource BackgroundWhite}"/>
+                            <Label Text="⚠️ 24 bajos en stock"
+                               FontSize="11"
+                               TextColor="{StaticResource BackgroundWhite}"/>
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <!-- Pedidos Pendientes -->
+                    <Border Grid.Row="1" Grid.Column="1" 
+                        StrokeShape="RoundRectangle 15"
+                        BackgroundColor="{StaticResource SecondaryTeal}"
+                        Padding="20"
+                        StrokeThickness="0">
+                        <Border.Shadow>
+                            <Shadow Brush="{StaticResource ShadowColor}"
+                                Offset="0,4"
+                                Radius="12"
+                                Opacity="0.3"/>
+                        </Border.Shadow>
+                        <VerticalStackLayout Spacing="8">
+                            <Label Text="📋"
+                               FontSize="32"
+                               HorizontalOptions="Start"/>
+                            <Label Text="47"
+                               FontSize="24"
+                               FontAttributes="Bold"
+                               TextColor="{StaticResource TextWhite}"/>
+                            <Label Text="Pedidos Pendientes"
+                               FontSize="13"
+                               TextColor="{StaticResource BackgroundWhite}"/>
+                            <Label Text="🔴 15 urgentes"
+                               FontSize="11"
+                               TextColor="{StaticResource BackgroundWhite}"
+                               FontAttributes="Bold"/>
+                        </VerticalStackLayout>
+                    </Border>
+                </Grid>
+
+                <!-- Gráfico de Ventas -->
+                <Border StrokeShape="RoundRectangle 15"
+                    BackgroundColor="{StaticResource BackgroundWhite}"
+                    Padding="20"
+                    StrokeThickness="0">
+                    <Border.Shadow>
+                        <Shadow Brush="{StaticResource ShadowColor}"
+                            Offset="0,2"
+                            Radius="10"
+                            Opacity="0.15"/>
+                    </Border.Shadow>
+                    <VerticalStackLayout Spacing="20">
+                        <HorizontalStackLayout Spacing="10">
+                            <Label Text="📈"
+                               FontSize="24"
+                               VerticalOptions="Center"/>
+                            <Label Text="Ventas de la Semana"
+                               FontSize="18"
+                               FontAttributes="Bold"
+                               TextColor="{StaticResource TextPrimary}"
+                               VerticalOptions="Center"/>
+                        </HorizontalStackLayout>
+
+                        <!-- Gráfico simple con barras -->
+                        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="15">
+                            <VerticalStackLayout Grid.Column="0" Spacing="12" VerticalOptions="End">
+                                <Label Text="$30k" FontSize="10" TextColor="{StaticResource TextSecondary}"/>
+                                <Label Text="$20k" FontSize="10" TextColor="{StaticResource TextSecondary}"/>
+                                <Label Text="$10k" FontSize="10" TextColor="{StaticResource TextSecondary}"/>
+                                <Label Text="$0" FontSize="10" TextColor="{StaticResource TextSecondary}"/>
+                            </VerticalStackLayout>
+
+                            <Grid Grid.Column="1" 
+                              ColumnDefinitions="*,*,*,*,*,*,*" 
+                              RowDefinitions="*,Auto"
+                              ColumnSpacing="8"
+                              HeightRequest="150">
+
+                                <!-- Barras con Border -->
+                                <Border Grid.Column="0" Grid.Row="0" 
+                                    StrokeShape="RoundRectangle 8,8,0,0"
+                                    BackgroundColor="{StaticResource SuccessGreen}" 
+                                    VerticalOptions="End"
+                                    StrokeThickness="0"
+                                    HeightRequest="80"/>
+                                <Border Grid.Column="1" Grid.Row="0" 
+                                    StrokeShape="RoundRectangle 8,8,0,0"
+                                    BackgroundColor="{StaticResource SuccessGreen}" 
+                                    VerticalOptions="End"
+                                    StrokeThickness="0"
+                                    HeightRequest="100"/>
+                                <Border Grid.Column="2" Grid.Row="0" 
+                                    StrokeShape="RoundRectangle 8,8,0,0"
+                                    BackgroundColor="{StaticResource SuccessGreen}" 
+                                    VerticalOptions="End"
+                                    StrokeThickness="0"
+                                    HeightRequest="60"/>
+                                <Border Grid.Column="3" Grid.Row="0" 
+                                    StrokeShape="RoundRectangle 8,8,0,0"
+                                    BackgroundColor="{StaticResource SuccessGreen}" 
+                                    VerticalOptions="End"
+                                    StrokeThickness="0"
+                                    HeightRequest="120"/>
+                                <Border Grid.Column="4" Grid.Row="0" 
+                                    StrokeShape="RoundRectangle 8,8,0,0"
+                                    BackgroundColor="{StaticResource SuccessGreen}" 
+                                    VerticalOptions="End"
+                                    StrokeThickness="0"
+                                    HeightRequest="90"/>
+                                <Border Grid.Column="5" Grid.Row="0" 
+                                    StrokeShape="RoundRectangle 8,8,0,0"
+                                    BackgroundColor="{StaticResource SuccessGreen}" 
+                                    VerticalOptions="End"
+                                    StrokeThickness="0"
+                                    HeightRequest="110"/>
+                                <Border Grid.Column="6" Grid.Row="0" 
+                                    StrokeShape="RoundRectangle 8,8,0,0"
+                                    BackgroundColor="{StaticResource SecondaryTeal}" 
+                                    VerticalOptions="End"
+                                    StrokeThickness="0"
+                                    HeightRequest="75">
+                                    <Border.Shadow>
+                                        <Shadow Brush="{StaticResource SecondaryTeal}"
+                                            Offset="0,2"
+                                            Radius="6"
+                                            Opacity="0.4"/>
+                                    </Border.Shadow>
+                                </Border>
+
+                                <!-- Labels días -->
+                                <Label Grid.Column="0" Grid.Row="1" Text="Lun" FontSize="11" HorizontalOptions="Center" TextColor="{StaticResource TextSecondary}" Margin="0,8,0,0"/>
+                                <Label Grid.Column="1" Grid.Row="1" Text="Mar" FontSize="11" HorizontalOptions="Center" TextColor="{StaticResource TextSecondary}" Margin="0,8,0,0"/>
+                                <Label Grid.Column="2" Grid.Row="1" Text="Mié" FontSize="11" HorizontalOptions="Center" TextColor="{StaticResource TextSecondary}" Margin="0,8,0,0"/>
+                                <Label Grid.Column="3" Grid.Row="1" Text="Jue" FontSize="11" HorizontalOptions="Center" TextColor="{StaticResource TextSecondary}" Margin="0,8,0,0"/>
+                                <Label Grid.Column="4" Grid.Row="1" Text="Vie" FontSize="11" HorizontalOptions="Center" TextColor="{StaticResource TextSecondary}" Margin="0,8,0,0"/>
+                                <Label Grid.Column="5" Grid.Row="1" Text="Sáb" FontSize="11" HorizontalOptions="Center" TextColor="{StaticResource TextSecondary}" Margin="0,8,0,0"/>
+                                <Label Grid.Column="6" Grid.Row="1" Text="Hoy" FontSize="11" HorizontalOptions="Center" TextColor="{StaticResource SecondaryTeal}" FontAttributes="Bold" Margin="0,8,0,0"/>
+                            </Grid>
+                        </Grid>
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- Accesos Rápidos -->
+                <Border StrokeShape="RoundRectangle 15"
+                    BackgroundColor="{StaticResource BackgroundWhite}"
+                    Padding="20"
+                    StrokeThickness="0">
+                    <Border.Shadow>
+                        <Shadow Brush="{StaticResource ShadowColor}"
+                            Offset="0,2"
+                            Radius="10"
+                            Opacity="0.15"/>
+                    </Border.Shadow>
+                    <VerticalStackLayout Spacing="15">
+                        <HorizontalStackLayout Spacing="10">
+                            <Label Text="⚡"
+                               FontSize="24"
+                               VerticalOptions="Center"/>
+                            <Label Text="Accesos Rápidos"
+                               FontSize="18"
+                               FontAttributes="Bold"
+                               TextColor="{StaticResource TextPrimary}"
+                               VerticalOptions="Center"/>
+                        </HorizontalStackLayout>
+
+                        <Grid ColumnDefinitions="*,*" 
+                          RowDefinitions="Auto,Auto"
+                          ColumnSpacing="12"
+                          RowSpacing="12">
+
+                            <Border Grid.Row="0" Grid.Column="0"
+                                StrokeShape="RoundRectangle 12"
+                                BackgroundColor="{StaticResource SuccessGreen}"
+                                StrokeThickness="0">
+                                <Border.Shadow>
+                                    <Shadow Brush="{StaticResource SuccessGreen}"
+                                        Offset="0,4"
+                                        Radius="8"
+                                        Opacity="0.25"/>
+                                </Border.Shadow>
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer Tapped="OnNuevaVentaClicked"/>
+                                </Border.GestureRecognizers>
+                                <HorizontalStackLayout Padding="16,14" Spacing="8" HorizontalOptions="Center">
+                                    <Label Text="💵" FontSize="20" VerticalOptions="Center"/>
+                                    <Label Text="Nueva Venta"
+                                       FontSize="14"
+                                       FontAttributes="Bold"
+                                       TextColor="{StaticResource TextWhite}"
+                                       VerticalOptions="Center"/>
+                                </HorizontalStackLayout>
+                            </Border>
+
+                            <Border Grid.Row="0" Grid.Column="1"
+                                StrokeShape="RoundRectangle 12"
+                                BackgroundColor="{StaticResource PrimaryBlue}"
+                                StrokeThickness="0">
+                                <Border.Shadow>
+                                    <Shadow Brush="{StaticResource PrimaryBlue}"
+                                        Offset="0,4"
+                                        Radius="8"
+                                        Opacity="0.25"/>
+                                </Border.Shadow>
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer Tapped="OnNuevoClienteClicked"/>
+                                </Border.GestureRecognizers>
+                                <HorizontalStackLayout Padding="16,14" Spacing="8" HorizontalOptions="Center">
+                                    <Label Text="👤" FontSize="20" VerticalOptions="Center"/>
+                                    <Label Text="Nuevo Cliente"
+                                       FontSize="14"
+                                       FontAttributes="Bold"
+                                       TextColor="{StaticResource TextWhite}"
+                                       VerticalOptions="Center"/>
+                                </HorizontalStackLayout>
+                            </Border>
+
+                            <Border Grid.Row="1" Grid.Column="0"
+                                StrokeShape="RoundRectangle 12"
+                                BackgroundColor="{StaticResource WarningYellow}"
+                                StrokeThickness="0">
+                                <Border.Shadow>
+                                    <Shadow Brush="{StaticResource WarningYellow}"
+                                        Offset="0,4"
+                                        Radius="8"
+                                        Opacity="0.25"/>
+                                </Border.Shadow>
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer Tapped="OnInventarioClicked"/>
+                                </Border.GestureRecognizers>
+                                <HorizontalStackLayout Padding="16,14" Spacing="8" HorizontalOptions="Center">
+                                    <Label Text="📊" FontSize="20" VerticalOptions="Center"/>
+                                    <Label Text="Inventario"
+                                       FontSize="14"
+                                       FontAttributes="Bold"
+                                       TextColor="{StaticResource TextWhite}"
+                                       VerticalOptions="Center"/>
+                                </HorizontalStackLayout>
+                            </Border>
+
+                            <Border Grid.Row="1" Grid.Column="1"
+                                StrokeShape="RoundRectangle 12"
+                                BackgroundColor="{StaticResource SecondaryTeal}"
+                                StrokeThickness="0">
+                                <Border.Shadow>
+                                    <Shadow Brush="{StaticResource SecondaryTeal}"
+                                        Offset="0,4"
+                                        Radius="8"
+                                        Opacity="0.25"/>
+                                </Border.Shadow>
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer Tapped="OnReportesClicked"/>
+                                </Border.GestureRecognizers>
+                                <HorizontalStackLayout Padding="16,14" Spacing="8" HorizontalOptions="Center">
+                                    <Label Text="📄" FontSize="20" VerticalOptions="Center"/>
+                                    <Label Text="Reportes"
+                                       FontSize="14"
+                                       FontAttributes="Bold"
+                                       TextColor="{StaticResource TextWhite}"
+                                       VerticalOptions="Center"/>
+                                </HorizontalStackLayout>
+                            </Border>
+                        </Grid>
+                    </VerticalStackLayout>
+                </Border>
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- Barra de botones inferior permanente -->
+        <Border Grid.Row="1"
+            BackgroundColor="{StaticResource BackgroundWhite}"
+            StrokeThickness="0">
+            <Border.Shadow>
+                <Shadow Brush="{StaticResource ShadowColor}"
+                    Offset="0,-3"
+                    Radius="10"
+                    Opacity="0.2"/>
+            </Border.Shadow>
+
+            <Grid ColumnDefinitions="*,*,*" 
+              Padding="10,8"
+              ColumnSpacing="8">
+
+                <!-- Botón Imprimir -->
+                <Border Grid.Column="0"
+                    StrokeShape="RoundRectangle 12"
+                    BackgroundColor="{StaticResource InfoBlue}"
+                    StrokeThickness="0"
+                    Padding="12,10">
+                    <Border.Shadow>
+                        <Shadow Brush="{StaticResource InfoBlue}"
+                            Offset="0,3"
+                            Radius="6"
+                            Opacity="0.25"/>
+                    </Border.Shadow>
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnImprimirClicked"/>
+                    </Border.GestureRecognizers>
+                    <HorizontalStackLayout Spacing="8" HorizontalOptions="Center">
+                        <Label Text="🖨️" 
+                           FontSize="20" 
+                           VerticalOptions="Center"/>
+                        <Label Text="Imprimir"
+                           FontSize="14"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource TextWhite}"
+                           VerticalOptions="Center"/>
+                    </HorizontalStackLayout>
+                </Border>
+
+                <!-- Botón Información de Folios -->
+                <Border Grid.Column="1"
+                    StrokeShape="RoundRectangle 12"
+                    BackgroundColor="{StaticResource SecondaryTeal}"
+                    StrokeThickness="0"
+                    Padding="12,10">
+                    <Border.Shadow>
+                        <Shadow Brush="{StaticResource SecondaryTeal}"
+                            Offset="0,3"
+                            Radius="6"
+                            Opacity="0.25"/>
+                    </Border.Shadow>
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnFoliosClicked"/>
+                    </Border.GestureRecognizers>
+                    <HorizontalStackLayout Spacing="8" HorizontalOptions="Center">
+                        <Label Text="📑" 
+                           FontSize="20" 
+                           VerticalOptions="Center"/>
+                        <Label Text="Folios"
+                           FontSize="14"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource TextWhite}"
+                           VerticalOptions="Center"/>
+                    </HorizontalStackLayout>
+                </Border>
+
+                <!-- Botón Salir -->
+                <Border Grid.Column="2"
+                    StrokeShape="RoundRectangle 12"
+                    BackgroundColor="{StaticResource ErrorRed}"
+                    StrokeThickness="0"
+                    Padding="12,10">
+                    <Border.Shadow>
+                        <Shadow Brush="{StaticResource ErrorRed}"
+                            Offset="0,3"
+                            Radius="6"
+                            Opacity="0.25"/>
+                    </Border.Shadow>
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnSalirClicked"/>
+                    </Border.GestureRecognizers>
+                    <HorizontalStackLayout Spacing="8" HorizontalOptions="Center">
+                        <Label Text="🚪" 
+                           FontSize="20" 
+                           VerticalOptions="Center"/>
+                        <Label Text="Salir"
+                           FontSize="14"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource TextWhite}"
+                           VerticalOptions="Center"/>
+                    </HorizontalStackLayout>
+                </Border>
+
+            </Grid>
+        </Border>
+
+        <!-- TabBar personalizado SIEMPRE visible -->
+        <controls:CustomTabBar x:Name="CustomTabBar"
+                              Grid.Row="2"/>
+
+    </Grid>
+
+</ContentPage>            

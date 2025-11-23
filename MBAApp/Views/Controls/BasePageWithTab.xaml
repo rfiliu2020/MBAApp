@@ -1,0 +1,19 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:MBAApp.Controls"
+             x:Class="MBAApp.Views.Controls.BasePageWithTab"
+             Shell.NavBarIsVisible="True">
+    <Grid RowDefinitions="*, Auto">
+
+        <!-- Contenido de la página (se llenará en las páginas hijas) -->
+        <ContentView x:Name="PageContent" 
+                     Grid.Row="0"/>
+
+        <!-- TabBar personalizado fijo en la parte inferior -->
+        <controls:CustomTabBar x:Name="CustomTabBar"
+                              Grid.Row="1"/>
+
+    </Grid>
+
+</ContentPage>

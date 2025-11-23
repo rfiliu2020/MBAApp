@@ -1,0 +1,320 @@
+﻿<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="MBAApp.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:sf="clr-namespace:Syncfusion.Maui.Toolkit.SegmentedControl;assembly=Syncfusion.Maui.Toolkit"
+    xmlns:pages="clr-namespace:MBAApp.Pages"
+    xmlns:views="clr-namespace:MBAApp.Views"
+    xmlns:local="clr-namespace:MBAApp.Views"
+    xmlns:behaviors="clr-namespace:MBAApp.Behaviors"
+    xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+    xmlns:viewsReceipt="clr-namespace:MBAApp.Views.Processes.Receipt"
+    xmlns:viewsRejections="clr-namespace:MBAApp.Views.Processes.Rejections"
+    xmlns:viewsLocation="clr-namespace:MBAApp.Views.Processes.Locations"    
+    Shell.ItemTemplate="{StaticResource FlyoutTemplate}"
+    FlyoutHeaderBehavior="Fixed"
+    Shell.FlyoutBehavior="Flyout"
+    Shell.TabBarIsVisible="False"
+    FlyoutBackgroundColor="{StaticResource BackgroundMedium}"
+    FlyoutWidth="280"
+    Title="MBAApp">
+    <!-- ═══════════════════════════════════════════════════════════ -->
+    <!-- RECURSOS DEL SHELL -->
+    <!-- ═══════════════════════════════════════════════════════════ -->
+    <Shell.Resources>
+        <ResourceDictionary>
+            <!-- Plantilla para FlyoutItem CON ANIMACIÓN -->
+            <DataTemplate x:Key="FlyoutTemplate"
+                          xmlns:behaviors="clr-namespace:MBAApp.Behaviors">
+                <Grid Padding="12,6"
+                      BackgroundColor="Transparent">
+
+                    <!-- Sombra simulada - Capa 1 (más difusa y alejada) -->
+                    <Border BackgroundColor="#1976D2"
+                            Opacity="0.15"
+                            Margin="4,5,0,0"
+                            StrokeThickness="0">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="12"/>
+                        </Border.StrokeShape>
+                    </Border>
+
+                    <!-- Sombra simulada - Capa 2 (media) -->
+                    <Border BackgroundColor="#1976D2"
+                            Opacity="0.10"
+                            Margin="3,4,0,0"
+                            StrokeThickness="0">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="12"/>
+                        </Border.StrokeShape>
+                    </Border>
+
+                    <!-- Sombra simulada - Capa 3 (más cercana) -->
+                    <Border BackgroundColor="#1976D2"
+                            Opacity="0.08"
+                            Margin="2,3,0,1"
+                            StrokeThickness="0">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="12"/>
+                        </Border.StrokeShape>
+                    </Border>
+
+                    <!-- Contenedor principal -->
+                    <Border x:Name="ItemBorder"
+                            BackgroundColor="{StaticResource BackgroundWhite}"
+                            StrokeThickness="2"
+                            Stroke="Transparent"
+                            Padding="16,12"
+                            InputTransparent="False">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="12"/>
+                        </Border.StrokeShape>
+                        
+                        <!-- BEHAVIOR PARA ANIMACIÓN -->
+                        <Border.Behaviors>
+                            <behaviors:MenuItemAnimationBehavior />
+                        </Border.Behaviors>
+                        
+                        <!-- Triggers para el estado seleccionado -->
+                        <Border.Triggers>
+                            <DataTrigger TargetType="Border" 
+                             Binding="{Binding IsChecked}" 
+                             Value="True">
+                                <Setter Property="BackgroundColor" Value="#E3F2FD" />
+                                <Setter Property="Stroke" Value="{StaticResource PrimaryBlue}" />
+                            </DataTrigger>
+                        </Border.Triggers>
+
+                        <!-- Contenido -->
+                        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="16">
+
+                            <!-- Contenedor del Ícono con fondo circular -->
+                            <Border Grid.Column="0"
+                                BackgroundColor="{StaticResource PrimaryBlue}"
+                                WidthRequest="48"
+                                HeightRequest="48"
+                                Padding="10"
+                                HorizontalOptions="Center"
+                                VerticalOptions="Center"
+                                StrokeThickness="0">
+                                <Border.StrokeShape>
+                                    <RoundRectangle CornerRadius="24"/>
+                                </Border.StrokeShape>
+
+                                <!-- Ícono -->
+                                <Image Source="{Binding Icon}" 
+                                   Aspect="AspectFit"
+                                   HorizontalOptions="Center"
+                                   VerticalOptions="Center"/>
+                            </Border>
+
+                            <!-- Texto del menú -->
+                            <Label Grid.Column="1"
+                                   Text="{Binding Title}" 
+                                   FontSize="16" 
+                                   TextColor="{StaticResource TextPrimary}"
+                                   FontFamily="{StaticResource FontFamilySemiBold}"
+                                   VerticalOptions="Center"
+                                   LineBreakMode="TailTruncation"/>
+
+                            <!-- Columna 2: Indicador de carga (solo visible cuando está seleccionado) -->
+                            <ActivityIndicator Grid.Column="2"
+                                               IsRunning="{Binding IsChecked}"
+                                               IsVisible="{Binding IsChecked}"
+                                               Color="{StaticResource SecondaryTeal}"
+                                               WidthRequest="20"
+                                               HeightRequest="20"
+                                               VerticalOptions="Center"
+                                               HorizontalOptions="End"
+                                               Margin="0,0,8,0"/>
+                        </Grid>
+                    </Border>
+                </Grid>
+            </DataTemplate>
+        </ResourceDictionary>
+    </Shell.Resources>
+
+    <!-- ═══════════════════════════════════════════════════════════ -->
+    <!-- FLYOUT HEADER (Menu Lateral - Header) -->
+    <!-- ═══════════════════════════════════════════════════════════ -->
+    <Shell.FlyoutHeader>
+        <Grid BackgroundColor="{StaticResource PrimaryBlue}" 
+              Padding="20"
+              RowDefinitions="Auto,Auto,Auto,Auto"
+              RowSpacing="12">
+
+            <!-- Logo MBA -->
+            <Border Grid.Row="0"
+                    BackgroundColor="{StaticResource BackgroundWhite}"
+                    WidthRequest="80"
+                    HeightRequest="80"
+                    HorizontalOptions="Center"
+                    StrokeThickness="0">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="40"/>
+                </Border.StrokeShape>
+                <Label Text="MAMBA"
+                       FontSize="19"
+                       FontFamily="{StaticResource FontFamilyBold}"
+                       TextColor="{StaticResource PrimaryBlue}"
+                       HorizontalOptions="Center"
+                       VerticalOptions="Center"/>
+            </Border>
+
+            <!-- Nombre de Usuario -->
+            <Label Grid.Row="1"
+                   x:Name="UserNameLabel"
+                   Text="Juan Pérez"
+                   Style="{StaticResource TitleLabel}"
+                   TextColor="{StaticResource TextWhite}"
+                   HorizontalOptions="Center"
+                   Margin="0,8,0,0"/>
+
+            <!-- Rol del Usuario -->
+            <Border Grid.Row="2"
+                    BackgroundColor="{StaticResource SecondaryTeal}"
+                    Padding="12,6"
+                    HorizontalOptions="Center"
+                    StrokeThickness="0">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="12"/>
+                </Border.StrokeShape>
+                <Label x:Name="UserRoleLabel"
+                       Text="👤 Administrador"
+                       TextColor="{StaticResource TextWhite}"
+                       FontSize="12"
+                       FontFamily="{StaticResource FontFamilySemiBold}"/>
+            </Border>
+
+            <!-- Línea divisora -->
+            <BoxView Grid.Row="3"
+                     HeightRequest="1"
+                     Color="{StaticResource BackgroundLight}"
+                     Opacity="0.3"
+                     Margin="0,12,0,0"/>
+        </Grid>
+    </Shell.FlyoutHeader>
+
+    <!-- ═══════════════════════════════════════════════════════════ -->
+    <!-- FLYOUT FOOTER (Menu Lateral - Footer) -->
+    <!-- ═══════════════════════════════════════════════════════════ -->
+    <Shell.FlyoutFooter>
+        <Grid BackgroundColor="{StaticResource BackgroundLight}" 
+              Padding="20,16"
+              RowDefinitions="Auto,Auto">
+
+            <BoxView Grid.Row="0"
+                     HeightRequest="1"
+                     Color="{StaticResource BorderLight}"
+                     Margin="0,0,0,12"/>
+
+            <VerticalStackLayout Grid.Row="1" Spacing="8">
+                <Label Text="Mamba Warehouse System" 
+                       TextColor="{StaticResource TextPrimary}"
+                       Style="{StaticResource CaptionLabel}"
+                       HorizontalOptions="Center"/>
+                <Label x:Name="AppVersionLabel"
+                       Text="Versión 1.0.0"
+                       Style="{StaticResource CaptionLabel}"
+                       TextColor="{StaticResource TextPrimary}"
+                       HorizontalOptions="Center"/>
+            </VerticalStackLayout>
+        </Grid>
+    </Shell.FlyoutFooter>    
+    
+    <!-- ═══════════════════════════════════════════════════════════ -->
+    <!-- FLYOUT ITEMS (Menu Lateral - Opciones según Rol) -->
+    <!-- ═══════════════════════════════════════════════════════════ -->
+
+    <!-- Sección: Operaciones -->
+    <FlyoutItem Title="📦 Operaciones" 
+                FlyoutDisplayOptions="AsMultipleItems">
+
+        <ShellContent Title="Dashboard"
+                      Icon="dashboardblanco.png"
+                      ContentTemplate="{DataTemplate views:DashboardPage}"
+                      Route="flyout_dashboard"/>
+
+        <ShellContent Title="Recepción Ciega"
+                      Icon="recepcionblanco.png"
+                      ContentTemplate="{DataTemplate viewsReceipt:BlindReceivePage}"
+                      Route="flyout_blindreceive"/>
+
+        <ShellContent Title="Rechazos"
+                      Icon="rechazosblanco.png"
+                      ContentTemplate="{DataTemplate viewsRejections:RejectionsPage}"
+                      Route="flyout_rejections"/>
+
+        <ShellContent Title="Ubicación"
+                      Icon="ubicacionblanco.png"
+                      ContentTemplate="{DataTemplate viewsLocation:LocationPage}"
+                      Route="flyout_location"/>
+
+        <ShellContent Title="Reubicación"
+                      Icon="reubicacionblanco.png"
+                      ContentTemplate="{DataTemplate viewsLocation:RelocationPage}"
+                      Route="flyout_relocation"/>
+    </FlyoutItem>
+
+    <!-- Sección: Inventario (Solo para Admin y Manager) -->
+    <FlyoutItem Title="📊 Inventario" 
+                x:Name="InventorySection"
+                FlyoutDisplayOptions="AsMultipleItems">
+
+        <ShellContent Title="Consultar Inventario"
+                      Icon="inventory.png"
+                      ContentTemplate="{DataTemplate views:InventarioPage}"
+                      Route="inventory"/>
+
+        <ShellContent Title="Ajustes"
+                      Icon="adjust.png"
+                      ContentTemplate="{DataTemplate views:ProductosPage}"
+                      Route="adjustments"/>
+
+        <ShellContent Title="Reportes"
+                      Icon="reports.png"
+                      ContentTemplate="{DataTemplate views:ReportesPage}"
+                      Route="reports"/>
+    </FlyoutItem>
+
+    <!-- Sección: Administración (Solo Admin) -->
+    <FlyoutItem Title="⚙️ Administración" 
+                x:Name="AdminSection"
+                FlyoutDisplayOptions="AsMultipleItems">
+
+        <ShellContent Title="Usuarios"
+                      Icon="users.png"
+                      ContentTemplate="{DataTemplate views:SettingsPage}"
+                      Route="users"/>
+
+        <ShellContent Title="Proveedores"
+                      Icon="providers.png"
+                      ContentTemplate="{DataTemplate views:SettingsPage}"
+                      Route="providers"/>
+
+        <ShellContent Title="Configuración"
+                      Icon="settings.png"
+                      ContentTemplate="{DataTemplate views:SettingsPage}"
+                      Route="settings"/>
+    </FlyoutItem>
+
+    <!-- Separador -->
+    <!--<MenuItem Text="───────────" 
+              IsEnabled="False"/>-->
+
+    <!-- Opciones Generales -->
+    <MenuItem Text="👤 Mi Perfil"
+              IconImageSource="mi_perfil.png"
+              
+              Command="{Binding NavigateToProfileCommand}"/>
+
+    <MenuItem Text="❓ Ayuda"
+              IconImageSource="ayuda.png"
+              Command="{Binding NavigateToHelpCommand}"/>
+
+    <MenuItem Text="🚪 Cerrar Sesión"
+              IconImageSource="cerrar_sesion.png"
+              Command="{Binding LogoutCommand}"/>
+
+</Shell>

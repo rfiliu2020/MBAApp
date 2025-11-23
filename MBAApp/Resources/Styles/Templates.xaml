@@ -1,0 +1,281 @@
+﻿<?xml version="1.0" encoding="UTF-8" ?>
+<?xaml-comp compile="true" ?>
+<ResourceDictionary 
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:models="clr-namespace:MBAApp.Models">
+
+    <!-- Template para Item de Lista Simple -->
+    <DataTemplate x:Key="SimpleListItemTemplate" x:DataType="models:BaseModel">
+        <Border Style="{StaticResource BaseCard}">
+            <Grid ColumnDefinitions="Auto,*,Auto" 
+                  ColumnSpacing="{StaticResource SpacingMD}"
+                  Padding="{StaticResource PaddingCard}">
+
+                <!-- Icono/Avatar -->
+                <Frame Grid.Column="0"
+                       WidthRequest="50"
+                       HeightRequest="50"
+                       CornerRadius="25"
+                       Padding="0"
+                       BackgroundColor="{StaticResource SecondaryTeal}"
+                       HasShadow="False">
+                    <Label Text="📦"
+                           FontSize="24"
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center"/>
+                </Frame>
+
+                <!-- Contenido -->
+                <VerticalStackLayout Grid.Column="1" 
+                                    Spacing="4"
+                                    VerticalOptions="Center">
+                    <Label Text="{Binding Id, StringFormat='ID: {0}'}"
+                           Style="{StaticResource TitleLabel}"/>
+                    <Label Text="{Binding CreatedAt, StringFormat='{}{0:dd/MM/yyyy}'}"
+                           Style="{StaticResource CaptionLabel}"/>
+                </VerticalStackLayout>
+
+                <!-- Icono Chevron -->
+                <Label Grid.Column="2"
+                       Text="›"
+                       Style="{StaticResource HeadingLabel}"
+                       TextColor="{StaticResource TextTertiary}"
+                       VerticalOptions="Center"/>
+            </Grid>
+
+            <Border.GestureRecognizers>
+                <TapGestureRecognizer 
+                    Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.ItemTappedCommand}"
+                    CommandParameter="{Binding .}"/>
+            </Border.GestureRecognizers>
+        </Border>
+    </DataTemplate>
+
+    <!-- Template para Provider -->
+    <DataTemplate x:Key="ProviderItemTemplate" x:DataType="models:Provider">
+        <Border Style="{StaticResource ElevatedCard}">
+            <Grid ColumnDefinitions="*,Auto" 
+                  RowDefinitions="Auto,Auto,Auto"
+                  ColumnSpacing="{StaticResource SpacingMD}"
+                  RowSpacing="{StaticResource SpacingXS}">
+
+                <!-- Nombre del Proveedor -->
+                <Label Grid.Row="0" Grid.Column="0"
+                       Text="{Binding Name}"
+                       Style="{StaticResource TitleLabel}"/>
+
+                <!-- Badge de Estado -->
+                <Border Grid.Row="0" Grid.Column="1"
+                        BackgroundColor="{StaticResource SuccessGreen}"
+                        Padding="8,4"
+                        StrokeShape="RoundRectangle 12">
+                    <Border.Triggers>
+                        <DataTrigger TargetType="Border" 
+                                    Binding="{Binding IsActive}" 
+                                    Value="False">
+                            <Setter Property="BackgroundColor" Value="{StaticResource ErrorRed}"/>
+                        </DataTrigger>
+                    </Border.Triggers>
+                    <Label Text="{Binding IsActive, Converter={StaticResource BoolToTextConverter}}"
+                           TextColor="{StaticResource TextWhite}"
+                           FontSize="{StaticResource FontSizeCaption}"
+                           FontFamily="{StaticResource FontFamilySemiBold}"/>
+                </Border>
+
+                <!-- Código -->
+                <Label Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2"
+                       Text="{Binding Code, StringFormat='Código: {0}'}"
+                       Style="{StaticResource BodySecondaryLabel}"/>
+
+                <!-- Info adicional -->
+                <HorizontalStackLayout Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2"
+                                      Spacing="{StaticResource SpacingSM}">
+                    <Label Text="💰" IsVisible="{Binding IsCheap}"/>
+                    <Label Text="Proveedor económico"
+                           Style="{StaticResource CaptionLabel}"
+                           TextColor="{StaticResource SecondaryTeal}"
+                           IsVisible="{Binding IsCheap}"/>
+                </HorizontalStackLayout>
+            </Grid>
+        </Border>
+    </DataTemplate>
+
+    <!-- Template para Purchase Order -->
+    <DataTemplate x:Key="PurchaseOrderItemTemplate" x:DataType="models:PurchaseOrder">
+        <Border Style="{StaticResource FormCard}"
+                Margin="0,0,0,12">
+            <Grid RowDefinitions="Auto,Auto,Auto,Auto" 
+                  RowSpacing="{StaticResource SpacingSM}">
+
+                <!-- Header con número de orden -->
+                <Grid Grid.Row="0" 
+                      ColumnDefinitions="*,Auto">
+                    <Label Grid.Column="0"
+                           Text="{Binding OrderNumber}"
+                           Style="{StaticResource TitleLabel}"
+                           TextColor="{StaticResource PrimaryBlue}"/>
+                    <Label Grid.Column="1"
+                           Text="{Binding Status}"
+                           Style="{StaticResource SubtitleLabel}"
+                           TextColor="{StaticResource SecondaryTeal}"/>
+                </Grid>
+
+                <!-- Divider -->
+                <BoxView Grid.Row="1"
+                         Style="{StaticResource CardDivider}"/>
+
+                <!-- Información -->
+                <Grid Grid.Row="2"
+                      ColumnDefinitions="Auto,*"
+                      RowDefinitions="Auto,Auto,Auto"
+                      ColumnSpacing="{StaticResource SpacingSM}"
+                      RowSpacing="{StaticResource SpacingXS}">
+
+                    <Label Grid.Row="0" Grid.Column="0"
+                           Text="Proveedor:"
+                           Style="{StaticResource BodyLabel}"
+                           FontFamily="{StaticResource FontFamilySemiBold}"/>
+                    <Label Grid.Row="0" Grid.Column="1"
+                           Text="{Binding Provider.Name}"
+                           Style="{StaticResource BodyLabel}"/>
+
+                    <Label Grid.Row="1" Grid.Column="0"
+                           Text="Fecha:"
+                           Style="{StaticResource BodyLabel}"
+                           FontFamily="{StaticResource FontFamilySemiBold}"/>
+                    <Label Grid.Row="1" Grid.Column="1"
+                           Text="{Binding OrderDate, StringFormat='{0:dd/MM/yyyy}'}"
+                           Style="{StaticResource BodyLabel}"/>
+
+                    <Label Grid.Row="2" Grid.Column="0"
+                           Text="Total:"
+                           Style="{StaticResource BodyLabel}"
+                           FontFamily="{StaticResource FontFamilySemiBold}"/>
+                    <Label Grid.Row="2" Grid.Column="1"
+                           Text="{Binding TotalAmount, StringFormat='{0:C2}'}"
+                           Style="{StaticResource BodyLabel}"
+                           TextColor="{StaticResource SecondaryTeal}"/>
+                </Grid>
+
+                <!-- Botón de acción -->
+                <Button Grid.Row="3"
+                        Text="Ver Detalles"
+                        Style="{StaticResource OutlineButton}"
+                        Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.ViewDetailsCommand}"
+                        CommandParameter="{Binding .}"/>
+            </Grid>
+        </Border>
+    </DataTemplate>
+
+    <!-- Template para EmptyState (cuando no hay datos) -->
+    <DataTemplate x:Key="EmptyStateTemplate">
+        <VerticalStackLayout Spacing="{StaticResource SpacingLG}"
+                            HorizontalOptions="Center"
+                            VerticalOptions="Center"
+                            Margin="40">
+
+            <!-- Icono grande -->
+            <Frame WidthRequest="120"
+                   HeightRequest="120"
+                   CornerRadius="60"
+                   BackgroundColor="{StaticResource BackgroundMedium}"
+                   HasShadow="False"
+                   Padding="0">
+                <Label Text="📭"
+                       FontSize="60"
+                       HorizontalOptions="Center"
+                       VerticalOptions="Center"/>
+            </Frame>
+
+            <!-- Mensaje -->
+            <Label Text="No hay datos disponibles"
+                   Style="{StaticResource TitleLabel}"
+                   HorizontalTextAlignment="Center"/>
+
+            <Label Text="Cuando agregues información, aparecerá aquí"
+                   Style="{StaticResource BodySecondaryLabel}"
+                   HorizontalTextAlignment="Center"/>
+        </VerticalStackLayout>
+    </DataTemplate>
+
+    <!-- Template para Loading State -->
+    <ControlTemplate x:Key="LoadingTemplate">
+        <Grid>
+            <!-- Contenido original (semi-transparente) -->
+            <ContentPresenter Opacity="0.3"/>
+
+            <!-- Overlay de Loading -->
+            <Grid BackgroundColor="{StaticResource OverlayLight}">
+                <VerticalStackLayout Spacing="{StaticResource SpacingMD}"
+                                    HorizontalOptions="Center"
+                                    VerticalOptions="Center">
+                    <ActivityIndicator IsRunning="True"
+                                      Color="{StaticResource SecondaryTeal}"
+                                      WidthRequest="50"
+                                      HeightRequest="50"/>
+                    <Label Text="Cargando..."
+                           Style="{StaticResource SubtitleLabel}"
+                           TextColor="{StaticResource TextPrimary}"/>
+                </VerticalStackLayout>
+            </Grid>
+        </Grid>
+    </ControlTemplate>
+
+    <!-- Template para Chip Seleccionable -->
+    <DataTemplate x:Key="SelectableChipTemplate" x:DataType="models:ProductType">
+        <Border Padding="{StaticResource PaddingChip}"
+                Margin="0,0,8,8"
+                BackgroundColor="{StaticResource BackgroundCard}"
+                Stroke="{StaticResource BorderLight}"
+                StrokeThickness="1">
+            <Border.Triggers>
+                <DataTrigger TargetType="Border" 
+                            Binding="{Binding IsSelected}" 
+                            Value="True">
+                    <Setter Property="BackgroundColor" Value="{StaticResource SecondaryTeal}"/>
+                    <Setter Property="Stroke" Value="{StaticResource SecondaryTeal}"/>
+                </DataTrigger>
+            </Border.Triggers>
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="20"/>
+            </Border.StrokeShape>
+            <Border.GestureRecognizers>
+                <TapGestureRecognizer 
+                    Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.SelectProductCommand}"
+                    CommandParameter="{Binding .}"/>
+            </Border.GestureRecognizers>
+
+            <Label Text="{Binding Name}"
+                   Style="{StaticResource BodyLabel}"
+                   VerticalOptions="Center">
+                <Label.Triggers>
+                    <DataTrigger TargetType="Label" 
+                                Binding="{Binding IsSelected}" 
+                                Value="True">
+                        <Setter Property="TextColor" Value="{StaticResource TextWhite}"/>
+                    </DataTrigger>
+                </Label.Triggers>
+            </Label>
+        </Border>
+    </DataTemplate>
+
+    <!-- Template para Botón Circular con Icono y Label -->
+    <ControlTemplate x:Key="CircleIconButtonTemplate">
+        <VerticalStackLayout Spacing="{StaticResource SpacingXS}"
+                            HorizontalOptions="Center">
+            <Frame WidthRequest="{TemplateBinding WidthRequest}"
+                   HeightRequest="{TemplateBinding HeightRequest}"
+                   CornerRadius="{TemplateBinding CornerRadius}"
+                   BackgroundColor="{TemplateBinding BackgroundColor}"
+                   Padding="0"
+                   HasShadow="True">
+                <ContentPresenter HorizontalOptions="Center"
+                                 VerticalOptions="Center"/>
+            </Frame>
+            <Label Text="{TemplateBinding AutomationId}"
+                   Style="{StaticResource IconButtonLabel}"/>
+        </VerticalStackLayout>
+    </ControlTemplate>
+
+</ResourceDictionary>

@@ -1,0 +1,45 @@
+﻿<?xml version="1.0" encoding="UTF-8" ?>
+<?xaml-comp compile="true" ?>
+<ResourceDictionary 
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:converters="clr-namespace:MBAApp.Converters">
+
+    <!-- Convertidores de Bool -->
+    <converters:BoolToColorConverter x:Key="BoolToColorConverter"
+                                    TrueColor="{StaticResource TextWhite}"
+                                    FalseColor="{StaticResource TextPrimary}" />
+
+    <converters:BoolToColorConverter x:Key="SelectedBoolToColorConverter"
+                                    TrueColor="{StaticResource SecondaryTeal}"
+                                    FalseColor="{StaticResource TextSecondary}" />
+
+    <converters:InverseBoolConverter x:Key="InverseBoolConverter" />
+
+    <!-- Convertidores de String -->
+    <converters:StringIsNotNullOrEmptyConverter x:Key="StringIsNotNullOrEmptyConverter" />
+
+    <!-- Convertidores de Colecciones -->
+    <converters:ListIsNotEmptyConverter x:Key="ListIsNotEmptyConverter" />
+
+    <!-- Convertidores de Fecha -->
+    <converters:DateTimeToStringConverter x:Key="DateConverter" Format="dd/MM/yyyy" />
+    <converters:DateTimeToStringConverter x:Key="DateTimeConverter" Format="dd/MM/yyyy HH:mm" />
+    <converters:DateTimeToStringConverter x:Key="TimeConverter" Format="HH:mm" />
+
+    <!-- Convertidores de Números -->
+    <converters:NumberToStringConverter x:Key="CurrencyConverter" Format="C2" />
+    <converters:NumberToStringConverter x:Key="PercentageConverter" Format="P0" />
+    <converters:NumberToStringConverter x:Key="DecimalConverter" Format="N2" />
+
+    <!-- Convertidores de Enum -->
+    <converters:EnumToStringConverter x:Key="EnumToStringConverter" />
+
+    <!-- Convertidores de Visibilidad -->
+    <converters:NullToVisibilityConverter x:Key="NullToVisibilityConverter" />
+    <converters:NullToVisibilityConverter x:Key="NotNullToVisibilityConverter" Inverse="True" />
+
+    <!-- Convertidores de Tamaño -->
+    <converters:BytesToSizeConverter x:Key="BytesToSizeConverter" />
+
+</ResourceDictionary>

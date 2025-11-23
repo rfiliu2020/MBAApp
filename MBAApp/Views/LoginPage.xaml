@@ -1,0 +1,149 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MBAApp.Views.LoginPage"
+             Title="LoginPage"
+             BackgroundColor="{StaticResource PrimaryBlue}">
+
+    <VerticalStackLayout Padding="0" Spacing="0" VerticalOptions="Fill">
+
+        <!-- Header Section con Logo -->
+        <VerticalStackLayout 
+            Padding="{StaticResource PaddingLG}"
+            VerticalOptions="Start"
+            Spacing="{StaticResource SpacingLG}">
+
+            <!-- Logo -->
+            <VerticalStackLayout HorizontalOptions="Center" Spacing="{StaticResource SpacingMD}">
+                <Label 
+                    Text="M"
+                    FontSize="64"
+                    FontFamily="{StaticResource FontFamilyBold}"
+                    TextColor="{StaticResource TextWhite}"
+                    HorizontalOptions="Center"
+                    HorizontalTextAlignment="Center" />
+
+                <Label 
+                    Text="MAMBA"
+                    FontSize="28"
+                    FontFamily="{StaticResource FontFamilySemiBold}"
+                    TextColor="{StaticResource TextWhite}"
+                    HorizontalOptions="Center"
+                    HorizontalTextAlignment="Center" />
+
+                <Label 
+                    Text="LEAN WAREHOUSING"
+                    FontSize="14"
+                    FontFamily="{StaticResource FontFamilyPrimary}"
+                    TextColor="{StaticResource TextWhite}"
+                    HorizontalOptions="Center"
+                    HorizontalTextAlignment="Center"
+                    Opacity="0.9" />
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+
+        <!-- Form Section -->
+        <VerticalStackLayout 
+            VerticalOptions="End"
+            BackgroundColor="{StaticResource TextWhite}"
+            Padding="{StaticResource PaddingXL}"
+            Spacing="{StaticResource SpacingMD}">
+
+            <!-- Username Input -->
+            <VerticalStackLayout Spacing="{StaticResource SpacingXS}">
+                <Border 
+                    Stroke="{StaticResource BorderLight}"
+                    StrokeThickness="1"
+                    Padding="{StaticResource PaddingInput}"
+                    StrokeShape="RoundRectangle 8"
+                    BackgroundColor="{StaticResource TextWhite}">
+                    <Entry 
+                        x:Name="UsernameEntry"
+                        Placeholder="Usuario"
+                        Text="{Binding Username}"
+                        FontSize="{StaticResource FontSizeBody}"
+                        FontFamily="{StaticResource FontFamilyPrimary}"
+                        TextColor="{StaticResource TextPrimary}"
+                        PlaceholderColor="{StaticResource TextPlaceholder}"
+                        BackgroundColor="Transparent"
+                        ReturnCommand="{Binding FocusPasswordCommand}" />
+                </Border>
+
+                <Label 
+                    Text="{Binding UsernameError}"
+                    Style="{StaticResource ValidationErrorLabel}"
+                    IsVisible="{Binding HasUsernameError}" />
+            </VerticalStackLayout>
+
+            <!-- Password Input -->
+            <VerticalStackLayout Spacing="{StaticResource SpacingXS}">
+                <Border 
+                    Stroke="{StaticResource BorderLight}"
+                    StrokeThickness="1"
+                    Padding="{StaticResource PaddingInput}"
+                    StrokeShape="RoundRectangle 8"
+                    BackgroundColor="{StaticResource TextWhite}">
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="{StaticResource SpacingSM}">
+                        <Entry 
+                            x:Name="PasswordEntry"
+                            Placeholder="Contraseña"
+                            Text="{Binding Password}"
+                            IsPassword="{Binding !ShowPassword}"
+                            FontSize="{StaticResource FontSizeBody}"
+                            FontFamily="{StaticResource FontFamilyPrimary}"
+                            TextColor="{StaticResource TextPrimary}"
+                            PlaceholderColor="{StaticResource TextPlaceholder}"
+                            BackgroundColor="Transparent"
+                            Grid.Column="0" />
+
+                        <ImageButton 
+                            Command="{Binding TogglePasswordCommand}"
+                            BackgroundColor="Transparent"
+                            Padding="0"
+                            Grid.Column="1"
+                            VerticalOptions="Center"
+                            HorizontalOptions="Center"
+                            WidthRequest="32"
+                            HeightRequest="32" />
+                    </Grid>
+                </Border>
+
+                <Label 
+                    Text="{Binding PasswordError}"
+                    Style="{StaticResource ValidationErrorLabel}"
+                    IsVisible="{Binding HasPasswordError}" />
+            </VerticalStackLayout>
+
+            <!-- Login Button -->
+            <Button 
+                Text="INGRESAR"
+                Command="{Binding LoginCommand}"
+                Style="{StaticResource PrimaryButton}" />
+
+            <!-- Loading Indicator -->
+            <ActivityIndicator 
+                IsRunning="{Binding IsLoading}"
+                IsVisible="{Binding IsLoading}"
+                Color="{StaticResource PrimaryBlue}"
+                HorizontalOptions="Center" />
+
+            <!-- Error Message -->
+            <Label 
+                Text="{Binding GeneralError}"
+                TextColor="{StaticResource ErrorRed}"
+                FontSize="{StaticResource FontSizeCaption}"
+                FontFamily="{StaticResource FontFamilyPrimary}"
+                IsVisible="{Binding HasGeneralError}"
+                HorizontalTextAlignment="Center" />
+        </VerticalStackLayout>
+
+        <!-- Footer -->
+        <Label 
+            Text="v.1.1.0 ST"
+            FontSize="12"
+            FontFamily="{StaticResource FontFamilyPrimary}"
+            TextColor="{StaticResource TextWhite}"
+            Opacity="0.7"
+            HorizontalOptions="End" />
+    </VerticalStackLayout>
+</ContentPage>

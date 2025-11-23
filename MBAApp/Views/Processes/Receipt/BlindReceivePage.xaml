@@ -1,0 +1,219 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MBAApp.Views.Processes.Receipt.BlindReceivePage"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             xmlns:viewmodels="clr-namespace:MBAApp.ViewModels.Processes.Receipt"
+             Title="Blind Receive">
+    <ScrollView>
+        <VerticalStackLayout Padding="{StaticResource PaddingPage}" 
+                            Spacing="{StaticResource SpacingMD}">
+
+            <!-- Header con botón flotante -->
+            <Grid>
+                <Label Text="RECEPCIÓN CIEGA" 
+                       Style="{StaticResource HeadingLabel}"
+                       TextColor="{StaticResource PrimaryBlue}"
+                       HorizontalOptions="Start"
+                       VerticalOptions="Center"/>
+
+                <Button Text="+ Creets"
+                        Style="{StaticResource PillButton}"
+                        Command="{Binding AddCreetsCommand}"
+                        HorizontalOptions="End"/>
+            </Grid>
+
+            <!-- Card de Formulario -->
+            <Border Style="{StaticResource FormCard}">
+                <VerticalStackLayout Spacing="{StaticResource SpacingLG}">
+
+                    <!-- Select Provider -->
+                    <VerticalStackLayout Spacing="{StaticResource SpacingXS}">
+                        <Label Text="Select the provide"
+                               Style="{StaticResource InputLabel}"/>
+                        <Border Style="{StaticResource EntryFrame}">
+                            <Picker x:Name="ProviderPicker"
+                                    Style="{StaticResource BasePicker}"
+                                    Title="Seleccionar proveedor"
+                                    ItemsSource="{Binding Providers}"
+                                    SelectedItem="{Binding SelectedProvider}"/>
+                        </Border>
+                    </VerticalStackLayout>
+
+                    <!-- Select Purchase Order -->
+                    <VerticalStackLayout Spacing="{StaticResource SpacingXS}">
+                        <Label Text="Select purchase order"
+                               Style="{StaticResource InputLabel}"/>
+                        <Border Style="{StaticResource EntryFrame}">
+                            <Picker Style="{StaticResource BasePicker}"
+                                    Title="Orden de compra"
+                                    ItemsSource="{Binding PurchaseOrders}"
+                                    SelectedItem="{Binding SelectedPurchaseOrder}"/>
+                        </Border>
+                        <Label Text="You cheep provide"
+                               Style="{StaticResource CaptionLabel}"
+                               TextColor="{StaticResource SecondaryTeal}"
+                               IsVisible="{Binding IsCheapProvider}"/>
+                    </VerticalStackLayout>
+
+                    <!-- Scan Tave -->
+                    <VerticalStackLayout Spacing="{StaticResource SpacingXS}">
+                        <Label Text="Scen Tave"
+                               Style="{StaticResource InputLabel}"/>
+                        <Border Style="{StaticResource EntryFrame}">
+                            <Entry Placeholder="Souress"
+                                   Style="{StaticResource BorderedEntry}"
+                                   Text="{Binding ScannedCode}"/>
+                        </Border>
+                    </VerticalStackLayout>
+
+                    <!-- Product Selection (Chips) -->
+                    <VerticalStackLayout Spacing="{StaticResource SpacingXS}">
+                        <Label Text="Product"
+                               Style="{StaticResource InputLabel}"/>
+
+                        <FlexLayout Direction="Row"
+                                   Wrap="Wrap"
+                                   JustifyContent="Start"
+                                   AlignItems="Center"
+                                   BindableLayout.ItemsSource="{Binding ProductTypes}">
+                            <BindableLayout.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Style="{StaticResource SelectionChip}"
+                                            Margin="0,0,8,8">
+                                        <Border.GestureRecognizers>
+                                            <TapGestureRecognizer 
+                                                Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:BlindReceiveViewModel}}, Path=SelectProductCommand}"
+                                                CommandParameter="{Binding .}"/>
+                                        </Border.GestureRecognizers>
+                                        <Label Text="{Binding Name}"
+                                               Style="{StaticResource BodyLabel}"
+                                               TextColor="{Binding IsSelected, Converter={StaticResource BoolToColorConverter}}"/>
+                                    </Border>
+                                </DataTemplate>
+                            </BindableLayout.ItemTemplate>
+                        </FlexLayout>
+                    </VerticalStackLayout>
+
+                    <!-- Stansbard Pack -->
+                    <VerticalStackLayout Spacing="{StaticResource SpacingXS}">
+                        <Label Text="Stansbard Pack (stuggeasted):"
+                               Style="{StaticResource InputLabel}"/>
+
+                        <HorizontalStackLayout Spacing="{StaticResource SpacingSM}">
+                            <Button Text="No paraumberit s"
+                                    Style="{StaticResource LinkButton}"
+                                    Command="{Binding SelectNoPackCommand}"/>
+                            <Button Text="Standard Pack"
+                                    Style="{StaticResource LinkButton}"
+                                    Command="{Binding SelectStandardPackCommand}"/>
+                        </HorizontalStackLayout>
+                    </VerticalStackLayout>
+
+                    <!-- Save Button -->
+                    <Button Text="SAVE PROCESS"
+                            Style="{StaticResource PrimaryButton}"
+                            Command="{Binding SaveProcessCommand}"
+                            Margin="0,16,0,0"/>
+
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Grid de Opciones con Botones Circulares -->
+            <Grid RowDefinitions="Auto,Auto" 
+                  ColumnDefinitions="*,*"
+                  RowSpacing="{StaticResource SpacingLG}"
+                  ColumnSpacing="{StaticResource SpacingLG}"
+                  Margin="0,24,0,0">
+
+                <!-- BLIND RECEIVE -->
+                <VerticalStackLayout Grid.Row="0" Grid.Column="0"
+                                    Style="{StaticResource IconButtonContainer}">
+                    <Frame Style="{StaticResource CircleIconButton}">
+                        <Frame.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding BlindReceiveCommand}"/>
+                        </Frame.GestureRecognizers>
+                        <Image Source="eye_icon.png"
+                               WidthRequest="{StaticResource IconSizeXL}"
+                               HeightRequest="{StaticResource IconSizeXL}"
+                               HorizontalOptions="Center"
+                               VerticalOptions="Center">
+                            <Image.Behaviors>
+                                <toolkit:IconTintColorBehavior TintColor="{StaticResource TextWhite}"/>
+                            </Image.Behaviors>
+                        </Image>
+                    </Frame>
+                    <Label Text="BLIND&#x0a;RECEIVE"
+                           Style="{StaticResource IconButtonLabel}"
+                           HorizontalTextAlignment="Center"/>
+                </VerticalStackLayout>
+
+                <!-- REJECTIONS -->
+                <VerticalStackLayout Grid.Row="0" Grid.Column="1"
+                                    Style="{StaticResource IconButtonContainer}">
+                    <Frame Style="{StaticResource CircleIconButton}">
+                        <Frame.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding RejectionsCommand}"/>
+                        </Frame.GestureRecognizers>
+                        <Image Source="share_icon.png"
+                               WidthRequest="{StaticResource IconSizeXL}"
+                               HeightRequest="{StaticResource IconSizeXL}"
+                               HorizontalOptions="Center"
+                               VerticalOptions="Center">
+                            <Image.Behaviors>
+                                <toolkit:IconTintColorBehavior TintColor="{StaticResource TextWhite}"/>
+                            </Image.Behaviors>
+                        </Image>
+                    </Frame>
+                    <Label Text="REJECTIONS"
+                           Style="{StaticResource IconButtonLabel}"/>
+                </VerticalStackLayout>
+
+                <!-- LOCATION -->
+                <VerticalStackLayout Grid.Row="1" Grid.Column="0"
+                                    Style="{StaticResource IconButtonContainer}">
+                    <Frame Style="{StaticResource CircleIconButton}">
+                        <Frame.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding LocationCommand}"/>
+                        </Frame.GestureRecognizers>
+                        <Image Source="location_icon.png"
+                               WidthRequest="{StaticResource IconSizeXL}"
+                               HeightRequest="{StaticResource IconSizeXL}"
+                               HorizontalOptions="Center"
+                               VerticalOptions="Center">
+                            <Image.Behaviors>
+                                <toolkit:IconTintColorBehavior TintColor="{StaticResource TextWhite}"/>
+                            </Image.Behaviors>
+                        </Image>
+                    </Frame>
+                    <Label Text="LOCATION"
+                           Style="{StaticResource IconButtonLabel}"/>
+                </VerticalStackLayout>
+
+                <!-- RELOCATION -->
+                <VerticalStackLayout Grid.Row="1" Grid.Column="1"
+                                    Style="{StaticResource IconButtonContainer}">
+                    <Frame Style="{StaticResource CircleIconButton}">
+                        <Frame.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding RelocationCommand}"/>
+                        </Frame.GestureRecognizers>
+                        <Image Source="upload_icon.png"
+                               WidthRequest="{StaticResource IconSizeXL}"
+                               HeightRequest="{StaticResource IconSizeXL}"
+                               HorizontalOptions="Center"
+                               VerticalOptions="Center">
+                            <Image.Behaviors>
+                                <toolkit:IconTintColorBehavior TintColor="{StaticResource TextWhite}"/>
+                            </Image.Behaviors>
+                        </Image>
+                    </Frame>
+                    <Label Text="RELOCATION"
+                           Style="{StaticResource IconButtonLabel}"/>
+                </VerticalStackLayout>
+
+            </Grid>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

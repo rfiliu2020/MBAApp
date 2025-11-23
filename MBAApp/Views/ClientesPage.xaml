@@ -1,0 +1,225 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MBAApp.Views.ClientesPage"
+             Title="Clientes"
+             BackgroundColor="{StaticResource BackgroundLight}">
+
+    <!-- Solo el contenido de la página, sin barra inferior -->
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="20">
+
+            <!-- Header -->
+            <HorizontalStackLayout Spacing="10">
+                <Label Text="👥"
+                       FontSize="28"
+                       VerticalOptions="Center"/>
+                <Label Text="Gestión de Clientes"
+                       FontSize="24"
+                       FontAttributes="Bold"
+                       TextColor="{StaticResource TextPrimary}"
+                       VerticalOptions="Center"/>
+            </HorizontalStackLayout>
+
+            <!-- Barra de búsqueda -->
+            <Border StrokeShape="RoundRectangle 12"
+                    BackgroundColor="{StaticResource BackgroundWhite}"
+                    StrokeThickness="1"
+                    Stroke="{StaticResource BorderLight}">
+                <Grid ColumnDefinitions="Auto,*,Auto" 
+                      Padding="15,10"
+                      ColumnSpacing="10">
+                    <Label Grid.Column="0" 
+                           Text="🔍" 
+                           FontSize="20"
+                           VerticalOptions="Center"/>
+                    <Entry Grid.Column="1"
+                           Placeholder="Buscar cliente..."
+                           PlaceholderColor="{StaticResource TextPlaceholder}"
+                           TextColor="{StaticResource TextPrimary}"
+                           BackgroundColor="Transparent"/>
+                    <Border Grid.Column="2"
+                            StrokeShape="RoundRectangle 8"
+                            BackgroundColor="{StaticResource PrimaryBlue}"
+                            Padding="12,8"
+                            StrokeThickness="0">
+                        <Label Text="Buscar"
+                               TextColor="{StaticResource TextWhite}"
+                               FontSize="14"
+                               FontAttributes="Bold"/>
+                    </Border>
+                </Grid>
+            </Border>
+
+            <!-- Botón Nuevo Cliente -->
+            <Border StrokeShape="RoundRectangle 12"
+                    BackgroundColor="{StaticResource SuccessGreen}"
+                    StrokeThickness="0"
+                    Padding="16">
+                <Border.Shadow>
+                    <Shadow Brush="{StaticResource SuccessGreen}"
+                            Offset="0,4"
+                            Radius="8"
+                            Opacity="0.25"/>
+                </Border.Shadow>
+                <HorizontalStackLayout Spacing="10" HorizontalOptions="Center">
+                    <Label Text="➕" FontSize="20" VerticalOptions="Center"/>
+                    <Label Text="Agregar Nuevo Cliente"
+                           FontSize="16"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource TextWhite}"
+                           VerticalOptions="Center"/>
+                </HorizontalStackLayout>
+            </Border>
+
+            <!-- Lista de Clientes -->
+            <Label Text="Clientes Recientes"
+                   FontSize="18"
+                   FontAttributes="Bold"
+                   TextColor="{StaticResource TextPrimary}"/>
+
+            <!-- Cliente 1 -->
+            <Border StrokeShape="RoundRectangle 12"
+                    BackgroundColor="{StaticResource BackgroundWhite}"
+                    Padding="15"
+                    StrokeThickness="0">
+                <Border.Shadow>
+                    <Shadow Brush="{StaticResource ShadowColor}"
+                            Offset="0,2"
+                            Radius="8"
+                            Opacity="0.1"/>
+                </Border.Shadow>
+                <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="15">
+                    <Border Grid.Column="0"
+                            StrokeShape="RoundRectangle 25"
+                            BackgroundColor="{StaticResource PrimaryBlue}"
+                            WidthRequest="50"
+                            HeightRequest="50"
+                            StrokeThickness="0">
+                        <Label Text="JD"
+                               FontSize="18"
+                               FontAttributes="Bold"
+                               TextColor="{StaticResource TextWhite}"
+                               HorizontalOptions="Center"
+                               VerticalOptions="Center"/>
+                    </Border>
+
+                    <VerticalStackLayout Grid.Column="1" Spacing="4" VerticalOptions="Center">
+                        <Label Text="Juan Pérez"
+                               FontSize="16"
+                               FontAttributes="Bold"
+                               TextColor="{StaticResource TextPrimary}"/>
+                        <Label Text="juan.perez@email.com"
+                               FontSize="13"
+                               TextColor="{StaticResource TextSecondary}"/>
+                        <Label Text="📱 +52 222 123 4567"
+                               FontSize="12"
+                               TextColor="{StaticResource TextTertiary}"/>
+                    </VerticalStackLayout>
+
+                    <Label Grid.Column="2"
+                           Text="›"
+                           FontSize="24"
+                           TextColor="{StaticResource PrimaryBlue}"
+                           VerticalOptions="Center"/>
+                </Grid>
+            </Border>
+
+            <!-- Cliente 2 -->
+            <Border StrokeShape="RoundRectangle 12"
+                    BackgroundColor="{StaticResource BackgroundWhite}"
+                    Padding="15"
+                    StrokeThickness="0">
+                <Border.Shadow>
+                    <Shadow Brush="{StaticResource ShadowColor}"
+                            Offset="0,2"
+                            Radius="8"
+                            Opacity="0.1"/>
+                </Border.Shadow>
+                <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="15">
+                    <Border Grid.Column="0"
+                            StrokeShape="RoundRectangle 25"
+                            BackgroundColor="{StaticResource SecondaryTeal}"
+                            WidthRequest="50"
+                            HeightRequest="50"
+                            StrokeThickness="0">
+                        <Label Text="MG"
+                               FontSize="18"
+                               FontAttributes="Bold"
+                               TextColor="{StaticResource TextWhite}"
+                               HorizontalOptions="Center"
+                               VerticalOptions="Center"/>
+                    </Border>
+
+                    <VerticalStackLayout Grid.Column="1" Spacing="4" VerticalOptions="Center">
+                        <Label Text="María García"
+                               FontSize="16"
+                               FontAttributes="Bold"
+                               TextColor="{StaticResource TextPrimary}"/>
+                        <Label Text="maria.garcia@empresa.com"
+                               FontSize="13"
+                               TextColor="{StaticResource TextSecondary}"/>
+                        <Label Text="📱 +52 222 987 6543"
+                               FontSize="12"
+                               TextColor="{StaticResource TextTertiary}"/>
+                    </VerticalStackLayout>
+
+                    <Label Grid.Column="2"
+                           Text="›"
+                           FontSize="24"
+                           TextColor="{StaticResource PrimaryBlue}"
+                           VerticalOptions="Center"/>
+                </Grid>
+            </Border>
+
+            <!-- Cliente 3 -->
+            <Border StrokeShape="RoundRectangle 12"
+                    BackgroundColor="{StaticResource BackgroundWhite}"
+                    Padding="15"
+                    StrokeThickness="0">
+                <Border.Shadow>
+                    <Shadow Brush="{StaticResource ShadowColor}"
+                            Offset="0,2"
+                            Radius="8"
+                            Opacity="0.1"/>
+                </Border.Shadow>
+                <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="15">
+                    <Border Grid.Column="0"
+                            StrokeShape="RoundRectangle 25"
+                            BackgroundColor="{StaticResource SuccessGreen}"
+                            WidthRequest="50"
+                            HeightRequest="50"
+                            StrokeThickness="0">
+                        <Label Text="CR"
+                               FontSize="18"
+                               FontAttributes="Bold"
+                               TextColor="{StaticResource TextWhite}"
+                               HorizontalOptions="Center"
+                               VerticalOptions="Center"/>
+                    </Border>
+
+                    <VerticalStackLayout Grid.Column="1" Spacing="4" VerticalOptions="Center">
+                        <Label Text="Carlos Rodríguez"
+                               FontSize="16"
+                               FontAttributes="Bold"
+                               TextColor="{StaticResource TextPrimary}"/>
+                        <Label Text="carlos.r@negocio.mx"
+                               FontSize="13"
+                               TextColor="{StaticResource TextSecondary}"/>
+                        <Label Text="📱 +52 222 555 8888"
+                               FontSize="12"
+                               TextColor="{StaticResource TextTertiary}"/>
+                    </VerticalStackLayout>
+
+                    <Label Grid.Column="2"
+                           Text="›"
+                           FontSize="24"
+                           TextColor="{StaticResource PrimaryBlue}"
+                           VerticalOptions="Center"/>
+                </Grid>
+            </Border>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

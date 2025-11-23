@@ -1,0 +1,71 @@
+﻿<?xml version="1.0" encoding="UTF-8" ?>
+<?xaml-comp compile="true" ?>
+<ResourceDictionary 
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+    <!-- Card Base (usando Border) -->
+    <Style x:Key="BaseCard" TargetType="Border">
+        <Setter Property="BackgroundColor" Value="{StaticResource BackgroundWhite}" />
+        <Setter Property="Stroke" Value="{StaticResource BorderLight}" />
+        <Setter Property="StrokeThickness" Value="1" />
+        <Setter Property="Padding" Value="{StaticResource PaddingCard}" />
+        <Setter Property="StrokeShape" Value="RoundRectangle 16" />
+        <Setter Property="Margin" Value="0,0,0,16" />
+    </Style>
+
+    <!-- Card con Sombra -->
+    <Style x:Key="ElevatedCard" TargetType="Border" BasedOn="{StaticResource BaseCard}">
+        <Setter Property="Shadow" Value="{StaticResource ShadowMD}" />
+    </Style>
+
+    <!-- Card de Formulario (como en tu diseño) -->
+    <Style x:Key="FormCard" TargetType="Border">
+        <Setter Property="BackgroundColor" Value="{StaticResource BackgroundLight}" />
+        <Setter Property="Stroke" Value="{StaticResource PrimaryBlue}" />
+        <Setter Property="StrokeThickness" Value="2" />
+        <Setter Property="Padding" Value="20" />
+        <Setter Property="StrokeShape" Value="RoundRectangle 20" />
+        <Setter Property="Shadow" Value="{StaticResource ShadowLG}" />
+    </Style>
+
+    <!-- Card Simple sin Borde -->
+    <Style x:Key="FlatCard" TargetType="Border">
+        <Setter Property="BackgroundColor" Value="{StaticResource BackgroundCard}" />
+        <Setter Property="Padding" Value="{StaticResource PaddingCard}" />
+        <Setter Property="StrokeShape" Value="RoundRectangle 12" />
+        <Setter Property="Margin" Value="0,0,0,12" />
+    </Style>
+
+    <!-- Header de Card -->
+    <Style x:Key="CardHeader" TargetType="HorizontalStackLayout">
+        <Setter Property="Spacing" Value="{StaticResource SpacingMD}" />
+        <Setter Property="Margin" Value="0,0,0,16" />
+    </Style>
+
+    <!-- Content de Card -->
+    <Style x:Key="CardContent" TargetType="VerticalStackLayout">
+        <Setter Property="Spacing" Value="{StaticResource SpacingMD}" />
+    </Style>
+
+    <!-- Footer de Card -->
+    <Style x:Key="CardFooter" TargetType="HorizontalStackLayout">
+        <Setter Property="Spacing" Value="{StaticResource SpacingSM}" />
+        <Setter Property="Margin" Value="0,16,0,0" />
+        <Setter Property="HorizontalOptions" Value="End" />
+    </Style>
+
+    <!-- Divider para Card -->
+    <Style x:Key="CardDivider" TargetType="BoxView">
+        <Setter Property="HeightRequest" Value="1" />
+        <Setter Property="Color" Value="{StaticResource BorderLight}" />
+        <Setter Property="Margin" Value="0,12" />
+    </Style>
+
+    <!-- Lista de Cards -->
+    <Style x:Key="CardList" TargetType="VerticalStackLayout">
+        <Setter Property="Spacing" Value="{StaticResource SpacingMD}" />
+        <Setter Property="Padding" Value="{StaticResource PaddingPage}" />
+    </Style>
+
+</ResourceDictionary>

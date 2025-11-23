@@ -1,0 +1,140 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MBAApp.Views.MainPage"
+             Title="MBA App - Demo">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="{StaticResource PaddingPage}" 
+                            Spacing="{StaticResource SpacingLG}">
+
+            <!-- Header con Logo -->
+            <VerticalStackLayout Spacing="16"
+                                HorizontalOptions="Center"
+                                Margin="0,20,0,40">
+                <Frame WidthRequest="120"
+                       HeightRequest="120"
+                       CornerRadius="60"
+                       BackgroundColor="{StaticResource PrimaryBlue}"
+                       HasShadow="True"
+                       Padding="20">
+                    <Label Text="MBA"
+                           FontSize="40"
+                           FontFamily="{StaticResource FontFamilyBold}"
+                           TextColor="{StaticResource TextWhite}"
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center"/>
+                </Frame>
+
+                <Label Text="Sistema MBA"
+                       Style="{StaticResource DisplayLabel}"
+                       HorizontalTextAlignment="Center"/>
+
+                <Label Text="Gestión de Almacén"
+                       Style="{StaticResource SubtitleLabel}"
+                       HorizontalTextAlignment="Center"/>
+            </VerticalStackLayout>
+
+            <!-- Grid de Opciones Principales -->
+            <Grid RowDefinitions="Auto,Auto" 
+                  ColumnDefinitions="*,*"
+                  RowSpacing="{StaticResource SpacingLG}"
+                  ColumnSpacing="{StaticResource SpacingLG}">
+
+                <!-- BLIND RECEIVE -->
+                <VerticalStackLayout Grid.Row="0" Grid.Column="0"
+                                    Spacing="{StaticResource SpacingXS}"
+                                    HorizontalOptions="Center">
+                    <Frame Style="{StaticResource CircleIconButton}">
+                        <Label Text="👁️"
+                               FontSize="32"
+                               HorizontalOptions="Center"
+                               VerticalOptions="Center"/>
+                    </Frame>
+                    <Label Text="BLIND&#x0a;RECEIVE"
+                           Style="{StaticResource IconButtonLabel}"
+                           HorizontalTextAlignment="Center"/>
+                </VerticalStackLayout>
+
+                <!-- REJECTIONS -->
+                <VerticalStackLayout Grid.Row="0" Grid.Column="1"
+                                    Spacing="{StaticResource SpacingXS}"
+                                    HorizontalOptions="Center">
+                    <Frame Style="{StaticResource CircleIconButton}">
+                        <Label Text="↩️"
+                               FontSize="32"
+                               HorizontalOptions="Center"
+                               VerticalOptions="Center"/>
+                    </Frame>
+                    <Label Text="REJECTIONS"
+                           Style="{StaticResource IconButtonLabel}"
+                           HorizontalTextAlignment="Center"/>
+                </VerticalStackLayout>
+
+                <!-- LOCATION -->
+                <VerticalStackLayout Grid.Row="1" Grid.Column="0"
+                                    Spacing="{StaticResource SpacingXS}"
+                                    HorizontalOptions="Center">
+                    <Frame Style="{StaticResource CircleIconButton}">
+                        <Label Text="📍"
+                               FontSize="32"
+                               HorizontalOptions="Center"
+                               VerticalOptions="Center"/>
+                    </Frame>
+                    <Label Text="LOCATION"
+                           Style="{StaticResource IconButtonLabel}"
+                           HorizontalTextAlignment="Center"/>
+                </VerticalStackLayout>
+
+                <!-- RELOCATION -->
+                <VerticalStackLayout Grid.Row="1" Grid.Column="1"
+                                    Spacing="{StaticResource SpacingXS}"
+                                    HorizontalOptions="Center">
+                    <Frame Style="{StaticResource CircleIconButton}">
+                        <Label Text="⬆️"
+                               FontSize="32"
+                               HorizontalOptions="Center"
+                               VerticalOptions="Center"/>
+                    </Frame>
+                    <Label Text="RELOCATION"
+                           Style="{StaticResource IconButtonLabel}"
+                           HorizontalTextAlignment="Center"/>
+                </VerticalStackLayout>
+
+            </Grid>
+
+            <!-- Card de Ejemplo -->
+            <Border Style="{StaticResource FormCard}">
+                <VerticalStackLayout Spacing="{StaticResource SpacingMD}">
+                    <Label Text="Bienvenido"
+                           Style="{StaticResource HeadingLabel}"
+                           TextColor="{StaticResource PrimaryBlue}"/>
+
+                    <BoxView Style="{StaticResource CardDivider}"/>
+
+                    <Label Text="Esta es una demostración del sistema de diseño implementado."
+                           Style="{StaticResource BodyLabel}"/>
+
+                    <Button Text="Ver Más Ejemplos"
+                            Style="{StaticResource PrimaryButton}"
+                            Clicked="OnExamplesClicked"/>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Botones de Ejemplo -->
+            <Label Text="Ejemplos de Botones"
+                   Style="{StaticResource TitleLabel}"/>
+
+            <Button Text="Botón Primario"
+                    Style="{StaticResource PrimaryButton}"/>
+
+            <Button Text="Botón Secundario (Pill)"
+                    Style="{StaticResource SecondaryButton}"/>
+
+            <Button Text="Botón Outline"
+                    Style="{StaticResource OutlineButton}"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

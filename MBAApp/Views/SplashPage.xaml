@@ -1,0 +1,210 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MBAApp.Views.SplashPage"
+             NavigationPage.HasNavigationBar="False"
+             BackgroundColor="{StaticResource PrimaryBlue}">
+
+    <Grid>
+
+        <!-- Carrusel de imágenes (Oculto inicialmente) -->
+        <Grid x:Name="CarouselContainer" 
+              IsVisible="False"
+              Opacity="0">
+
+            <CarouselView x:Name="ImageCarousel"
+                          ItemsSource="{Binding Images}"
+                          Loop="True"
+                          IndicatorView="IndicatorView"
+                          VerticalOptions="Fill"
+                          HorizontalOptions="Fill">
+
+                <CarouselView.ItemTemplate>
+                    <DataTemplate>
+                        <Grid>
+                            <!-- Overlay oscuro para mejor legibilidad -->
+                            <BoxView Color="Black" Opacity="0.4"/>
+
+                            <!-- Imagen del almacén -->
+                            <Image Source="{Binding .}"
+                                   Aspect="AspectFill"
+                                   HorizontalOptions="Fill"
+                                   VerticalOptions="Fill"/>
+                        </Grid>
+                    </DataTemplate>
+                </CarouselView.ItemTemplate>
+            </CarouselView>
+
+            <!-- Indicador de posición -->
+            <IndicatorView x:Name="IndicatorView"
+                          IndicatorColor="White"
+                          SelectedIndicatorColor="{StaticResource SecondaryTeal}"
+                          IndicatorSize="10"
+                          HorizontalOptions="Center"
+                          VerticalOptions="End"
+                          Margin="0,0,0,120"/>
+        </Grid>
+
+        <!-- Loading Screen (Visible inicialmente) -->
+        <Grid x:Name="LoadingScreen"
+              BackgroundColor="{StaticResource PrimaryBlue}"
+              IsVisible="True">
+
+            <VerticalStackLayout VerticalOptions="Center"
+                                HorizontalOptions="Center"
+                                Spacing="30">
+
+                <!-- Logo con animación -->
+                <Border x:Name="LogoBorder"
+                        BackgroundColor="White"
+                        WidthRequest="120"
+                        HeightRequest="120"
+                        HorizontalOptions="Center"
+                        StrokeThickness="0">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="60"/>
+                    </Border.StrokeShape>
+                    <Border.Shadow>
+                        <Shadow Brush="Black"
+                                Opacity="0.3"
+                                Radius="20"
+                                Offset="0,5"/>
+                    </Border.Shadow>
+
+                    <Label Text="MAMBA"
+                           FontSize="28"
+                           FontFamily="{StaticResource FontFamilyBold}"
+                           TextColor="{StaticResource PrimaryBlue}"
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center"/>
+                </Border>
+
+                <!-- Barra de progreso -->
+                <VerticalStackLayout Spacing="15">
+                    <Label Text="Cargando..."
+                           FontSize="16"
+                           TextColor="White"
+                           HorizontalOptions="Center"
+                           FontFamily="{StaticResource FontFamilySemiBold}"/>
+
+                    <!-- Barra de progreso animada -->
+                    <Border BackgroundColor="#FFFFFF33"
+                            WidthRequest="250"
+                            HeightRequest="6"
+                            StrokeThickness="0"
+                            HorizontalOptions="Center">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="3"/>
+                        </Border.StrokeShape>
+
+                        <Border x:Name="ProgressBar"
+                                BackgroundColor="{StaticResource SecondaryTeal}"
+                                WidthRequest="0"
+                                HeightRequest="6"
+                                HorizontalOptions="Start"
+                                StrokeThickness="0">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="3"/>
+                            </Border.StrokeShape>
+                        </Border>
+                    </Border>
+
+                    <!-- Porcentaje de carga -->
+                    <Label x:Name="LoadingPercentage"
+                           Text="0%"
+                           FontSize="14"
+                           TextColor="White"
+                           Opacity="0.8"
+                           HorizontalOptions="Center"/>
+                </VerticalStackLayout>
+
+            </VerticalStackLayout>
+        </Grid>
+
+        <!-- Contenido superpuesto (sobre el carrusel) -->
+        <Grid x:Name="ContentOverlay"
+              VerticalOptions="Fill"
+              Padding="30"
+              IsVisible="False"
+              Opacity="0">
+
+            <VerticalStackLayout VerticalOptions="Start"
+                                HorizontalOptions="Center"
+                                Spacing="20"
+                                Margin="0,60,0,0">
+
+                <!-- Logo -->
+                <Border BackgroundColor="White"
+                        WidthRequest="120"
+                        HeightRequest="120"
+                        HorizontalOptions="Center"
+                        StrokeThickness="0">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="60"/>
+                    </Border.StrokeShape>
+                    <Border.Shadow>
+                        <Shadow Brush="Black"
+                                Opacity="0.3"
+                                Radius="20"
+                                Offset="0,5"/>
+                    </Border.Shadow>
+
+                    <Label Text="MAMBA"
+                           FontSize="28"
+                           FontFamily="{StaticResource FontFamilyBold}"
+                           TextColor="{StaticResource PrimaryBlue}"
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center"/>
+                </Border>
+
+                <!-- Título -->
+                <Label Text="Warehouse System"
+                       FontSize="24"
+                       FontFamily="{StaticResource FontFamilyBold}"
+                       TextColor="White"
+                       HorizontalOptions="Center"/>
+
+                <!-- Subtítulo -->
+                <Label Text="Gestión inteligente de almacén"
+                       FontSize="16"
+                       TextColor="White"
+                       Opacity="0.9"
+                       HorizontalOptions="Center"/>
+
+            </VerticalStackLayout>
+
+            <!-- Botón de inicio en la parte inferior izquierda -->
+            <Button x:Name="StartButton"
+                    Text="Comenzar →"
+                    BackgroundColor="{StaticResource SecondaryTeal}"
+                    TextColor="White"
+                    FontSize="16"
+                    FontFamily="{StaticResource FontFamilySemiBold}"
+                    CornerRadius="25"
+                    HeightRequest="50"
+                    WidthRequest="180"
+                    HorizontalOptions="Start"
+                    VerticalOptions="End"
+                    Margin="0,0,0,40"
+                    Clicked="OnStartButtonClicked">
+                <Button.Shadow>
+                    <Shadow Brush="Black"
+                            Opacity="0.3"
+                            Radius="10"
+                            Offset="0,3"/>
+                </Button.Shadow>
+            </Button>
+
+            <!-- Versión de la app -->
+            <Label Text="v1.0.0"
+                   FontSize="12"
+                   TextColor="White"
+                   Opacity="0.6"
+                   HorizontalOptions="End"
+                   VerticalOptions="End"
+                   Margin="0,0,0,15"/>
+
+        </Grid>
+    </Grid>
+
+</ContentPage>

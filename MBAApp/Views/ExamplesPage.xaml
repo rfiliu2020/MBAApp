@@ -1,0 +1,383 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:MBAApp.Controls"
+             xmlns:behaviors="clr-namespace:MBAApp.Behaviors"
+             xmlns:converters="clr-namespace:MBAApp.Converters"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             x:Class="MBAApp.Views.ExamplesPage"
+             Title="Ejemplos de Uso">
+
+    <ContentPage.Resources>
+        <!-- Converters locales si necesitas -->
+        <converters:InverseBoolConverter x:Key="InverseBoolConverter"/>
+    </ContentPage.Resources>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="{StaticResource PaddingPage}" 
+                            Spacing="{StaticResource SpacingXL}">
+
+            <!-- ═══════════════════════════════════════════════ -->
+            <!-- EJEMPLO 1: Card Personalizada -->
+            <!-- ═══════════════════════════════════════════════ -->
+            <controls:CardView Title="Mi Card Personalizada"
+                              Subtitle="Con header y contenido flexible"
+                              HasShadow="True">
+                <controls:CardView.CardContent>
+                    <VerticalStackLayout Spacing="12">
+                        <Label Text="Este es el contenido de la card"
+                               Style="{StaticResource BodyLabel}"/>
+                        <Button Text="Acción"
+                                Style="{StaticResource PrimaryButton}"/>
+                    </VerticalStackLayout>
+                </controls:CardView.CardContent>
+            </controls:CardView>
+
+            <!-- ═══════════════════════════════════════════════ -->
+            <!-- EJEMPLO 2: Botones Circulares -->
+            <!-- ═══════════════════════════════════════════════ -->
+            <Label Text="Botones Circulares"
+                   Style="{StaticResource HeadingLabel}"/>
+
+            <Grid ColumnDefinitions="*,*,*,*"
+                  ColumnSpacing="{StaticResource SpacingMD}">
+
+                <controls:CircleIconButton Grid.Column="0"
+                                          IconText="👁️"
+                                          ButtonText="VER"
+                                          ButtonSize="64"
+                                          Command="{Binding ViewCommand}"/>
+
+                <controls:CircleIconButton Grid.Column="1"
+                                          IconText="📤"
+                                          ButtonText="ENVIAR"
+                                          ButtonSize="64"
+                                          Command="{Binding SendCommand}"/>
+
+                <controls:CircleIconButton Grid.Column="2"
+                                          IconText="📍"
+                                          ButtonText="UBICAR"
+                                          ButtonSize="64"
+                                          Command="{Binding LocationCommand}"/>
+
+                <controls:CircleIconButton Grid.Column="3"
+                                          IconText="⬆️"
+                                          ButtonText="MOVER"
+                                          ButtonSize="64"
+                                          Command="{Binding MoveCommand}"/>
+            </Grid>
+
+            <!-- ═══════════════════════════════════════════════ -->
+            <!-- EJEMPLO 3: Form Entries -->
+            <!-- ═══════════════════════════════════════════════ -->
+            <Label Text="Formulario de Entrada"
+                   Style="{StaticResource HeadingLabel}"/>
+
+            <controls:FormEntry LabelText="Nombre de Usuario"
+                               Placeholder="Ingrese su usuario"
+                               Text="{Binding Username}"
+                               ErrorText="{Binding UsernameError}"/>
+
+            <controls:FormEntry LabelText="Correo Electrónico"
+                               Placeholder="ejemplo@correo.com"
+                               Text="{Binding Email}"
+                               Keyboard="Email"
+                               ErrorText="{Binding EmailError}"/>
+
+            <controls:FormEntry LabelText="Contraseña"
+                               Placeholder="••••••••"
+                               Text="{Binding Password}"
+                               IsPassword="True"
+                               ErrorText="{Binding PasswordError}"/>
+
+            <!-- ═══════════════════════════════════════════════ -->
+            <!-- EJEMPLO 4: Behaviors -->
+            <!-- ═══════════════════════════════════════════════ -->
+            <Label Text="Entry con Validación Numérica"
+                   Style="{StaticResource HeadingLabel}"/>
+
+            <Border Style="{StaticResource EntryFrame}">
+                <Entry Placeholder="Solo números"
+                       Style="{StaticResource BorderedEntry}">
+                    <Entry.Behaviors>
+                        <behaviors:NumericValidationBehavior 
+                            AllowDecimals="True"
+                            AllowNegative="False"/>
+                    </Entry.Behaviors>
+                </Entry>
+            </Border>
+
+            <Label Text="Entry con Límite de Caracteres"
+                   Style="{StaticResource HeadingLabel}"
+                   Margin="0,16,0,0"/>
+
+            <Border Style="{StaticResource EntryFrame}">
+                <Entry Placeholder="Máximo 10 caracteres"
+                       Style="{StaticResource BorderedEntry}">
+                    <Entry.Behaviors>
+                        <behaviors:MaxLengthBehavior MaxLength="10"/>
+                    </Entry.Behaviors>
+                </Entry>
+            </Border>
+
+            <!-- ═══════════════════════════════════════════════ -->
+            <!-- EJEMPLO 5: Chips Seleccionables -->
+            <!-- ═══════════════════════════════════════════════ -->
+            <Label Text="Selección de Productos"
+                   Style="{StaticResource HeadingLabel}"
+                   Margin="0,16,0,0"/>
+
+            <FlexLayout Direction="Row"
+                       Wrap="Wrap"
+                       JustifyContent="Start"
+                       AlignItems="Center"
+                       BindableLayout.ItemsSource="{Binding ProductTypes}">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate>
+                        <Border Style="{StaticResource SelectionChip}"
+                                Margin="0,0,8,8">
+                            <Border.Triggers>
+                                <DataTrigger TargetType="Border" 
+                                            Binding="{Binding IsSelected}" 
+                                            Value="True">
+                                    <Setter Property="BackgroundColor" 
+                                            Value="{StaticResource SecondaryTeal}"/>
+                                    <Setter Property="Stroke" 
+                                            Value="{StaticResource SecondaryTeal}"/>
+                                </DataTrigger>
+                            </Border.Triggers>
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer 
+                                    Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.SelectProductCommand}"
+                                    CommandParameter="{Binding .}"/>
+                            </Border.GestureRecognizers>
+
+                            <Label Text="{Binding Name}">
+                                <Label.Style>
+                                    <Style TargetType="Label" BasedOn="{StaticResource BodyLabel}">
+                                        <Setter Property="TextColor" Value="{StaticResource TextPrimary}"/>
+                                        <Style.Triggers>
+                                            <DataTrigger TargetType="Label" 
+                                                        Binding="{Binding IsSelected}" 
+                                                        Value="True">
+                                                <Setter Property="TextColor" 
+                                                        Value="{StaticResource TextWhite}"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Label.Style>
+                            </Label>
+                        </Border>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </FlexLayout>
+
+            <!-- ═══════════════════════════════════════════════ -->
+            <!-- EJEMPLO 6: Lista con Template -->
+            <!-- ═══════════════════════════════════════════════ -->
+            <Label Text="Lista de Proveedores"
+                   Style="{StaticResource HeadingLabel}"
+                   Margin="0,16,0,0"/>
+
+            <!-- Estado vacío -->
+            <ContentView IsVisible="{Binding Providers.Count, Converter={StaticResource ListIsNotEmptyConverter}}">
+                <VerticalStackLayout Spacing="16"
+                                    HorizontalOptions="Center"
+                                    VerticalOptions="Center"
+                                    Margin="40">
+                    <Frame WidthRequest="100"
+                           HeightRequest="100"
+                           CornerRadius="50"
+                           BackgroundColor="{StaticResource BackgroundMedium}"
+                           HasShadow="False"
+                           Padding="0">
+                        <Label Text="📭"
+                               FontSize="50"
+                               HorizontalOptions="Center"
+                               VerticalOptions="Center"/>
+                    </Frame>
+                    <Label Text="No hay proveedores"
+                           Style="{StaticResource TitleLabel}"
+                           HorizontalTextAlignment="Center"/>
+                    <Label Text="Agrega tu primer proveedor"
+                           Style="{StaticResource BodySecondaryLabel}"
+                           HorizontalTextAlignment="Center"/>
+                </VerticalStackLayout>
+            </ContentView>
+
+            <!-- CollectionView con datos -->
+            <CollectionView ItemsSource="{Binding Providers}"
+                           IsVisible="{Binding Providers.Count, Converter={StaticResource ListIsNotEmptyConverter}}"
+                           SelectionMode="Single"
+                           SelectedItem="{Binding SelectedProvider}"
+                           SelectionChangedCommand="{Binding ProviderSelectedCommand}">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Border Style="{StaticResource ElevatedCard}"
+                                Margin="0,0,0,12">
+                            <Grid ColumnDefinitions="*,Auto" 
+                                  RowDefinitions="Auto,Auto"
+                                  ColumnSpacing="12"
+                                  RowSpacing="8">
+
+                                <Label Grid.Row="0" Grid.Column="0"
+                                       Text="{Binding Name}"
+                                       Style="{StaticResource TitleLabel}"/>
+
+                                <Border Grid.Row="0" Grid.Column="1"
+                                        BackgroundColor="{StaticResource SuccessGreen}"
+                                        Padding="8,4"
+                                        StrokeShape="RoundRectangle 12">
+                                    <Border.Triggers>
+                                        <DataTrigger TargetType="Border" 
+                                                    Binding="{Binding IsActive}" 
+                                                    Value="False">
+                                            <Setter Property="BackgroundColor" 
+                                                    Value="{StaticResource ErrorRed}"/>
+                                        </DataTrigger>
+                                    </Border.Triggers>
+                                    <Label Text="{Binding IsActive, StringFormat='Activo: {0}'}"
+                                           TextColor="{StaticResource TextWhite}"
+                                           FontSize="10"
+                                           FontFamily="{StaticResource FontFamilySemiBold}"/>
+                                </Border>
+
+                                <Label Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2"
+                                       Text="{Binding Code, StringFormat='Código: {0}'}"
+                                       Style="{StaticResource BodySecondaryLabel}"/>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <!-- ═══════════════════════════════════════════════ -->
+            <!-- EJEMPLO 7: Botones con diferentes estilos -->
+            <!-- ═══════════════════════════════════════════════ -->
+            <Label Text="Variedad de Botones"
+                   Style="{StaticResource HeadingLabel}"
+                   Margin="0,16,0,0"/>
+
+            <Button Text="Botón Primario"
+                    Style="{StaticResource PrimaryButton}"
+                    Command="{Binding PrimaryActionCommand}"/>
+
+            <Button Text="Botón Secundario (Pill)"
+                    Style="{StaticResource SecondaryButton}"
+                    Command="{Binding SecondaryActionCommand}"/>
+
+            <Button Text="Botón Outline"
+                    Style="{StaticResource OutlineButton}"
+                    Command="{Binding OutlineActionCommand}"/>
+
+            <Button Text="Link Button"
+                    Style="{StaticResource LinkButton}"
+                    Command="{Binding LinkActionCommand}"/>
+
+            <!-- ═══════════════════════════════════════════════ -->
+            <!-- EJEMPLO 8: Loading State con Behavior -->
+            <!-- ═══════════════════════════════════════════════ -->
+            <Label Text="Estado de Carga"
+                   Style="{StaticResource HeadingLabel}"
+                   Margin="0,16,0,0"/>
+
+            <Grid HeightRequest="200">
+                <!-- Contenido -->
+                <Border Style="{StaticResource BaseCard}">
+                    <VerticalStackLayout Spacing="12">
+                        <Label Text="Contenido que se está cargando"
+                               Style="{StaticResource TitleLabel}"/>
+                        <Label Text="Este contenido se mostrará semi-transparente mientras carga"
+                               Style="{StaticResource BodyLabel}"/>
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- Overlay de Loading -->
+                <Grid BackgroundColor="{StaticResource OverlayLight}"
+                      IsVisible="{Binding IsBusy}">
+                    <VerticalStackLayout Spacing="12"
+                                        HorizontalOptions="Center"
+                                        VerticalOptions="Center">
+                        <ActivityIndicator IsRunning="{Binding IsBusy}"
+                                          Color="{StaticResource SecondaryTeal}"
+                                          WidthRequest="50"
+                                          HeightRequest="50"/>
+                        <Label Text="Cargando..."
+                               Style="{StaticResource SubtitleLabel}"
+                               TextColor="{StaticResource TextPrimary}"/>
+                    </VerticalStackLayout>
+                </Grid>
+            </Grid>
+
+            <Button Text="Simular Carga"
+                    Style="{StaticResource PrimaryButton}"
+                    Command="{Binding SimulateLoadingCommand}"/>
+
+            <!-- ═══════════════════════════════════════════════ -->
+            <!-- EJEMPLO 9: Animación con FadeIn Behavior -->
+            <!-- ═══════════════════════════════════════════════ -->
+            <Border Style="{StaticResource FormCard}">
+                <Border.Behaviors>
+                    <behaviors:FadeInBehavior Duration="800"/>
+                </Border.Behaviors>
+                <VerticalStackLayout Spacing="12">
+                    <Label Text="Card con Animación"
+                           Style="{StaticResource TitleLabel}"/>
+                    <Label Text="Esta card tiene un efecto de fade-in cuando aparece"
+                           Style="{StaticResource BodyLabel}"/>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- ═══════════════════════════════════════════════ -->
+            <!-- EJEMPLO 10: Uso de Converters -->
+            <!-- ═══════════════════════════════════════════════ -->
+            <Label Text="Uso de Converters"
+                   Style="{StaticResource HeadingLabel}"
+                   Margin="0,16,0,0"/>
+
+            <Border Style="{StaticResource BaseCard}">
+                <VerticalStackLayout Spacing="8">
+                    <HorizontalStackLayout Spacing="8">
+                        <Label Text="Fecha:"
+                               Style="{StaticResource BodyLabel}"
+                               FontFamily="{StaticResource FontFamilySemiBold}"/>
+                        <Label Text="{Binding CurrentDate, Converter={StaticResource DateConverter}}"
+                               Style="{StaticResource BodyLabel}"/>
+                    </HorizontalStackLayout>
+
+                    <HorizontalStackLayout Spacing="8">
+                        <Label Text="Precio:"
+                               Style="{StaticResource BodyLabel}"
+                               FontFamily="{StaticResource FontFamilySemiBold}"/>
+                        <Label Text="{Binding Price, Converter={StaticResource CurrencyConverter}}"
+                               Style="{StaticResource BodyLabel}"
+                               TextColor="{StaticResource SecondaryTeal}"/>
+                    </HorizontalStackLayout>
+
+                    <HorizontalStackLayout Spacing="8">
+                        <Label Text="Estado:"
+                               Style="{StaticResource BodyLabel}"
+                               FontFamily="{StaticResource FontFamilySemiBold}"/>
+                        <Label Text="{Binding IsActive, StringFormat='Activo: {0}'}"
+                               Style="{StaticResource BodyLabel}">
+                            <Label.TextColor>
+                                <Binding Path="IsActive">
+                                    <Binding.Converter>
+                                        <converters:BoolToColorConverter 
+                                            TrueColor="{StaticResource SuccessGreen}"
+                                            FalseColor="{StaticResource ErrorRed}"/>
+                                    </Binding.Converter>
+                                </Binding>
+                            </Label.TextColor>
+                        </Label>
+                    </HorizontalStackLayout>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Espaciado final -->
+            <BoxView HeightRequest="20" Color="Transparent"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

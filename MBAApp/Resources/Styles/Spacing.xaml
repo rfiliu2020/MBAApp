@@ -1,0 +1,110 @@
+﻿<?xml version="1.0" encoding="UTF-8" ?>
+<?xaml-comp compile="true" ?>
+<ResourceDictionary 
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+    <!-- Espaciado Base -->
+    <x:Double x:Key="SpacingXXS">4</x:Double>
+    <x:Double x:Key="SpacingXS">8</x:Double>
+    <x:Double x:Key="SpacingSM">12</x:Double>
+    <x:Double x:Key="SpacingMD">16</x:Double>
+    <x:Double x:Key="SpacingLG">20</x:Double>
+    <x:Double x:Key="SpacingXL">24</x:Double>
+    <x:Double x:Key="SpacingXXL">32</x:Double>
+    <x:Double x:Key="SpacingXXXL">48</x:Double>
+
+    <!-- Thickness para Padding -->
+    <Thickness x:Key="PaddingXXS">4</Thickness>
+    <Thickness x:Key="PaddingXS">8</Thickness>
+    <Thickness x:Key="PaddingSM">12</Thickness>
+    <Thickness x:Key="PaddingMD">16</Thickness>
+    <Thickness x:Key="PaddingLG">20</Thickness>
+    <Thickness x:Key="PaddingXL">24</Thickness>
+    <Thickness x:Key="PaddingXXL">32</Thickness>
+
+    <!-- Padding Específicos -->
+    <Thickness x:Key="PaddingPage">16,20,16,16</Thickness>
+    <Thickness x:Key="PaddingCard">16</Thickness>
+    <Thickness x:Key="PaddingButton">16,12</Thickness>
+    <Thickness x:Key="PaddingInput">12,8</Thickness>
+    <Thickness x:Key="PaddingChip">12,6</Thickness>
+
+    <!-- Border Radius -->
+    <x:Double x:Key="RadiusXS">4</x:Double>
+    <x:Double x:Key="RadiusSM">8</x:Double>
+    <x:Double x:Key="RadiusMD">12</x:Double>
+    <x:Double x:Key="RadiusLG">16</x:Double>
+    <x:Double x:Key="RadiusXL">20</x:Double>
+    <x:Double x:Key="RadiusXXL">24</x:Double>
+    <x:Double x:Key="RadiusRound">999</x:Double>
+
+    <!-- CornerRadius -->
+    <CornerRadius x:Key="CornerRadiusXS">4</CornerRadius>
+    <CornerRadius x:Key="CornerRadiusSM">8</CornerRadius>
+    <CornerRadius x:Key="CornerRadiusMD">12</CornerRadius>
+    <CornerRadius x:Key="CornerRadiusLG">16</CornerRadius>
+    <CornerRadius x:Key="CornerRadiusXL">20</CornerRadius>
+    <CornerRadius x:Key="CornerRadiusXXL">24</CornerRadius>
+    <CornerRadius x:Key="CornerRadiusRound">999</CornerRadius>
+
+    <!-- Tamaños de Iconos -->
+    <x:Double x:Key="IconSizeXS">16</x:Double>
+    <x:Double x:Key="IconSizeSM">20</x:Double>
+    <x:Double x:Key="IconSizeMD">24</x:Double>
+    <x:Double x:Key="IconSizeLG">32</x:Double>
+    <x:Double x:Key="IconSizeXL">48</x:Double>
+    <x:Double x:Key="IconSizeXXL">64</x:Double>
+
+    <!-- Tamaños de Botones -->
+    <x:Double x:Key="ButtonHeightSM">36</x:Double>
+    <x:Double x:Key="ButtonHeightMD">44</x:Double>
+    <x:Double x:Key="ButtonHeightLG">52</x:Double>
+
+    <!-- Tamaños de Botones Circulares -->
+    <x:Double x:Key="CircleButtonSizeSM">48</x:Double>
+    <x:Double x:Key="CircleButtonSizeMD">64</x:Double>
+    <x:Double x:Key="CircleButtonSizeLG">80</x:Double>
+    <x:Double x:Key="CircleButtonSizeXL">96</x:Double>
+
+    <!-- Tamaños de Input -->
+    <x:Double x:Key="InputHeight">48</x:Double>
+    <x:Double x:Key="InputMinHeight">44</x:Double>
+
+    <!-- Grosor de Bordes -->
+    <x:Double x:Key="BorderThicknessThin">1</x:Double>
+    <x:Double x:Key="BorderThicknessMedium">2</x:Double>
+    <x:Double x:Key="BorderThicknessThick">3</x:Double>
+
+    <!-- Sombras -->
+    <Shadow x:Key="ShadowSM">
+        <Shadow.Offset>
+            <Point X="0" Y="2" />
+        </Shadow.Offset>
+        <Shadow.Radius>4</Shadow.Radius>
+        <Shadow.Brush>
+            <SolidColorBrush Color="{StaticResource ShadowColor}" />
+        </Shadow.Brush>
+    </Shadow>
+
+    <Shadow x:Key="ShadowMD">
+        <Shadow.Offset>
+            <Point X="0" Y="4" />
+        </Shadow.Offset>
+        <Shadow.Radius>8</Shadow.Radius>
+        <Shadow.Brush>
+            <SolidColorBrush Color="{StaticResource ShadowColor}" />
+        </Shadow.Brush>
+    </Shadow>
+
+    <Shadow x:Key="ShadowLG">
+        <Shadow.Offset>
+            <Point X="0" Y="8" />
+        </Shadow.Offset>
+        <Shadow.Radius>16</Shadow.Radius>
+        <Shadow.Brush>
+            <SolidColorBrush Color="{StaticResource ShadowColor}" />
+        </Shadow.Brush>
+    </Shadow>
+
+</ResourceDictionary>
